@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vignesh Winner — Computational Engineering &amp; Quantitative Research</title>
+<meta name="description" content="Vignesh Winner — UT Austin Computational Engineering &amp; Mathematics. Quantitative research, systematic trading, and software engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">VW</span>
+      <span class="brand-text">vignesh<span class="accent">.winner</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ticker: rendered from TICKER[] -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<main id="main">
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero panel" id="top">
+    <div class="hero-photo">
+      <img src="../images/profile/profile.png" alt="Portrait of Vignesh Winner"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'photo-fallback',textContent:'VW'}))">
+      <span class="status-dot" title="Open to opportunities"></span>
+    </div>
+    <div class="hero-body">
+      <p class="eyebrow">B.S. Computational Engineering · B.S. Mathematics · UT Austin</p>
+      <h1>Vignesh Winner</h1>
+      <p class="tagline">
+        Quantitative research &amp; systematic trading — fair-value modeling, signal research,
+        and production ML pipelines across commodities and equities.
+      </p>
+      <ul class="contact" id="contact"><!-- rendered from CONTACT[] --></ul>
+    </div>
+  </section>
+
+  <!-- ============ KPI STRIP ============ -->
+  <section class="kpis" id="kpis" aria-label="Key metrics"><!-- rendered from KPIS[] --></section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Education</h2>
+    <article class="panel edu">
+      <div class="edu-head">
+        <h3>The University of Texas at Austin</h3>
+        <span class="pill">Austin, TX · Graduating May 2027</span>
+      </div>
+      <p class="edu-degrees">
+        B.S. Computational Engineering <em>(Honors)</em> · B.S. Mathematics <em>(Statistics &amp; Probability Pathway)</em> · Minor in Business
+      </p>
+      <dl class="stat-row">
+        <div><dt>GPA</dt><dd class="mono">3.88<span class="dim">/4.0</span></dd></div>
+        <div><dt>SAT</dt><dd class="mono">1570<span class="dim">/1600</span></dd></div>
+        <div><dt>ACT</dt><dd class="mono">35<span class="dim">/36</span></dd></div>
+      </dl>
+      <h4 class="micro-title">Relevant Coursework</h4>
+      <ul class="tags" id="coursework"><!-- rendered from COURSEWORK[] --></ul>
+    </article>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Experience</h2>
+    <div class="timeline" id="experience-list"><!-- rendered from EXPERIENCE[] --></div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Projects</h2>
+    <div class="grid-2" id="projects-list"><!-- rendered from PROJECTS[] --></div>
+  </section>
+
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section id="certifications" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Certifications</h2>
+    <div class="badge-grid" id="certs-list"><!-- rendered from CERTIFICATIONS[] --></div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Languages, Tools &amp; Skills</h2>
+    <div class="grid-2" id="skills-list"><!-- rendered from SKILLS[] --></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Awards &amp; Interests</h2>
+    <div class="grid-2">
+      <article class="panel">
+        <h3 class="card-title">Awards &amp; Honors</h3>
+        <ul class="checklist" id="awards"><!-- rendered from AWARDS[] --></ul>
+      </article>
+      <article class="panel">
+        <h3 class="card-title">Interests</h3>
+        <ul class="tags" id="interests"><!-- rendered from INTERESTS[] --></ul>
+      </article>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="mono dim">© <span id="year"></span> Vignesh Winner</span>
+    <span class="mono dim">Austin, TX · vigneshwinner@utexas.edu</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   CONTENT — edit only this block to update the site.
+   Every section below renders from these arrays.
+   ========================================================================= */
+
+const CONTACT = [
+  { label: "vigneshwinner@utexas.edu", href: "mailto:vigneshwinner@utexas.edu", icon: "✉" },
+  { label: "469-369-4441",             href: "tel:+14693694441",                icon: "☏" },
+  { label: "linkedin.com/in/vigneshwinner", href: "https://linkedin.com/in/vigneshwinner", icon: "in" },
+  { label: "github.com/vigneshwinner",      href: "https://github.com/vigneshwinner",      icon: "⌘" },
+];
+
+// tone: "green" | "amber" | "blue"
+const KPIS = [
+  { value: "3.88",  label: "GPA / 4.0",              tone: "green" },
+  { value: "~1.1",  label: "Backtest Sharpe · bp",   tone: "amber" },
+  { value: "57.8%", label: "OOS Directional Acc.",   tone: "blue"  },
+  { value: "13%",   label: "Backtest CAGR",          tone: "green" },
+  { value: "2027",  label: "Graduation",             tone: "amber" },
+];
+
+// short strings for the scrolling ticker strip
+const TICKER = [
+  "OLS FAIR VALUE +5 MODELS", "SHARPE 1.10", "SORTINO 1.30", "XGBOOST OOS 57.8%",
+  "CAGR 13.0%", "ETF MEDIAN SHARPE +1.04", "N-BEATS WTI 3M", "MONTE CARLO 10,000 PATHS",
+  "VaR / CVaR STRESS −5/−20/−40", "GPA 3.88", "CUBESAT DOWNLINK +82%", "DRAG −12%",
+];
+
+const COURSEWORK = [
+  "Software Engineering/Design", "Probability/Statistics", "Computational Programming",
+  "Engineering Computation", "Scientific Computation", "Linear Algebra/Matrix Theory",
+  "Scientific Engineering", "Real Analysis", "Computational Fluid Dynamics",
+  "Computational Methods for Structural Analysis",
+];
+
+const EXPERIENCE = [
+  {
+    role: "Trading Analyst Intern",
+    org: "bp — Supply, Trading & Shipping",
+    period: "May 2026 – Present",
+    current: true,
+    tags: ["Dataiku", "Power BI", "OLS", "Backtesting"],
+    bullets: [
+      "Created and deployed a Power BI dashboard displaying model decompositions/coefficients across Low Carbon products, used daily by the trading desk.",
+      "Developed 5 OLS fair value models across Biogas and Low Carbon markets (RINs, LCFS, and spread products) on the Fundamentals Modeling & Innovation team, engineering predictive features and building end-to-end Dataiku pipelines from data ingestion through production deployment.",
+      "Built and backtested systematic trading strategies on pricing signals over 10-year horizons; achieved a Sharpe of ~1.1 and Sortino of ~1.3.",
+      "Gained cross-desk exposure to crude oil and refined products through weekly analytics discussions, strategy reviews, trading simulations, and mock cases.",
+    ],
+  },
+  {
+    role: "Quantitative Trading Lead",
+    org: "Texas Energy Trading",
+    period: "January 2025 – Present",
+    current: true,
+    tags: ["N-BEATS", "NeuralForecast", "EIA API", "Arbitrage"],
+    bullets: [
+      "Built an N-BEATS forecasting model using NeuralForecast, pandas, and EIA API pipelines to predict WTI crude oil futures 3 months ahead.",
+      "Designed a multi-leg arbitrage strategy for a case competition using WTI/WTS spreads, contango futures, and pipeline congestion to optimize margins.",
+      "Coordinated case competitions, trading firm networking events, and guest speaker series while developing derivatives pricing and ML curriculum.",
+    ],
+  },
+  {
+    role: "Quantitative Finance Director",
+    org: "Texas Marketrics",
+    period: "August 2025 – Present",
+    current: true,
+    tags: ["ARIMA", "CVXPY", "Monte Carlo", "VaR/CVaR"],
+    bullets: [
+      "Designed quant curriculum spanning Python, probability/statistics, derivatives, risk modeling, backtesting, attribution, and regime stress-testing.",
+      "Built a 6-phase pipeline combining ARIMA forecasting, Markowitz optimization via CVXPY, and 10,000-path Monte Carlo simulations; stress-tested under −5%/−20%/−40% shocks with VaR/CVaR and backtested across 4 equities reporting Sharpe, Sortino, Calmar, and max drawdown.",
+    ],
+  },
+  {
+    role: "Software Engineering Intern",
+    org: "Gradesoar",
+    period: "May 2025 – August 2025",
+    tags: ["Next.js", "React", "MongoDB", "REST"],
+    bullets: [
+      "Engineered a modular question bank and course creation system in Next.js and React, shipping 6 major production features for dynamic content generation.",
+      "Designed RESTful APIs with MongoDB for data storage across assignments, question metadata, and user inputs, reducing data retrieval latency by ~24%.",
+      "Built full-stack JAMstack architecture across backend routing, layout logic, and unit testing frameworks to ensure seamless platform flow.",
+    ],
+  },
+  {
+    role: "Flight Dynamics Lead",
+    org: "Texas Spacecraft Laboratories",
+    period: "January 2024 – Present",
+    current: true,
+    tags: ["ANSYS STK", "Python", "GNSS", "ADCS"],
+    bullets: [
+      "Led CubeSat mission analysis in ANSYS STK/Python across imaging, communications, sensor placement, and constraints within orbital configurations.",
+      "Conducted orbital trade studies comparing 500 km 28.5° and Sun-Synchronous (97°) profiles, finding 82% greater cumulative annual downlink time for the 28.5° orbit and identifying a −105° YPR star tracker mounting configuration achieving 0% obscuration.",
+      "Owned GNSS and ADCS subsystem testing, including OEM7600 receiver validation, pointing budgets, deorbit simulations, and interference analysis.",
+    ],
+  },
+  {
+    role: "Aerodynamics Engineer — Wheel Cover Lead",
+    org: "Formula SAE · Longhorn Racing Solar",
+    period: "August 2023 – May 2025",
+    tags: ["SolidWorks", "ANSYS CFD", "Composites"],
+    bullets: [
+      "Led design and simulation of aerodynamic wheel covers using SolidWorks and ANSYS CFD, resulting in a 12% drag reduction in TACC simulations.",
+      "Fabricated structural components, including carbon-fiber aeroshell panels, bulkheads, and dual-sided canopy latch to improve safety and egress speed.",
+    ],
+  },
+];
+
+const PROJECTS = [
+  {
+    name: "Weather-Signal Commodity Forecasting Model",
+    period: "Fall 2025",
+    tags: ["XGBoost", "Optuna", "Walk-Forward CV", "NASA POWER"],
+    bullets: [
+      "Engineered 100+ features from NASA POWER weather anomalies, EIA inventory deltas, and price data to forecast weekly commodity futures returns.",
+      "Led a team of 4; trained XGBoost (Optuna-tuned) on 498-fold walk-forward CV across 5 futures (Brent, Henry Hub, ERCOT, Copper, Corn), achieving 57.8% out-of-sample directional accuracy; generated confidence-scaled LONG/SHORT/FLAT signals with a magnitude-threshold policy.",
+      "Built vectorized backtesting with transaction costs, slippage, and volatility regimes, yielding 13% CAGR and positive rolling Sharpe over 3+ years.",
+    ],
+  },
+  {
+    name: "ML-Driven ETF Signal Research System",
+    period: "Spring 2026",
+    tags: ["Alpha Research", "Purged CV", "Half-Kelly", "SHAP"],
+    bullets: [
+      "Engineered cross-sectional and temporal features across 25 ETFs, improving signal stability under walk-forward validation and purged CV evaluation.",
+      "Identified and corrected lookahead bias inflating Sharpe to 16; validated signals across 15 ETFs with a median Sharpe of +1.04 on holdout folds.",
+      "Applied Half-Kelly sizing and Benjamini-Hochberg correction across 250 model/ticker combinations with IC decay and SHAP feature diagnostics.",
+    ],
+  },
+  {
+    name: "Tax Deductibility ML Classifier",
+    period: "Summer 2025",
+    tags: ["Flask", "scikit-learn", "TF-IDF"],
+    bullets: [
+      "Built and deployed a Flask-based ML pipeline using pandas and scikit-learn to classify tax-deductible purchase transactions with 89% accuracy.",
+      "Engineered a TF-IDF feature extraction process and trained a Logistic Regression model with confidence scoring and reasoning logic for classifications.",
+    ],
+  },
+  {
+    name: "Rehearse.AI",
+    period: "Summer 2025",
+    tags: ["LLM", "Flask", "Redis", "Docker"],
+    bullets: [
+      "Developed an LLM-powered web app that analyzes uploaded scripts, infers character intent, and generates adaptive scene prompts for actor feedback.",
+      "Built a real-time speech analysis pipeline to evaluate tone, pitch, pacing, and emotional delivery using voice-processing libraries.",
+      "Engineered backend infrastructure using Flask, Redis, and Docker/Docker Compose for low-latency inference and production-ready deployment.",
+    ],
+  },
+  {
+    name: "Space Launch Analytics API",
+    period: "Spring 2025",
+    tags: ["Kubernetes", "Redis", "REST", "Flask"],
+    bullets: [
+      "Built a containerized Flask API with Redis to analyze 4,300+ Kaggle-based space launches via REST endpoints for timelines, maps, and sector trends.",
+      "Developed a modular Kubernetes-orchestrated job queue and caching system with Redis workers for async plot generation and scalable streaming.",
+      "Automated ingestion and analysis of launch data via Python requests, revealing a 1995 crossover to private missions using crossover and frequency plots.",
+    ],
+  },
+];
+
+// Drop badge files into images/certifications/. Missing files fall back to a text tile.
+const CERTIFICATIONS = [
+  { name: "Dataiku Advanced Designer", issuer: "Dataiku", img: "../images/certifications/dataiku-advanced-designer.png" },
+  { name: "Dataiku Core Designer",     issuer: "Dataiku", img: "../images/certifications/dataiku-core-designer.png" },
+  { name: "IBM Data Science",          issuer: "IBM",     img: "../images/certifications/ibm-data-science.png" },
+  { name: "Google Data Analytics",     issuer: "Google",  img: "../images/certifications/google-data-analytics.png" },
+];
+
+const SKILLS = [
+  { group: "Languages",            items: ["Python", "C/C++", "Java", "JavaScript", "MATLAB", "SQL", "R", "Ruby", "HTML/CSS"] },
+  { group: "Web & Backend",        items: ["React", "Next.js", "Node.js", "Flask", "MongoDB", "Redis", "REST APIs"] },
+  { group: "Infrastructure",       items: ["Docker", "Docker Compose", "Kubernetes", "Jenkins", "Linux", "Git", "TACC"] },
+  { group: "Quant & Data",         items: ["Dataiku", "Bloomberg", "Kpler", "Enverus"] },
+  { group: "Simulation & CAD",     items: ["ANSYS", "OpenFOAM", "Abaqus", "SOLIDWORKS", "Simulink", "Ansys STK"] },
+];
+
+const AWARDS = [
+  "Eagle Scout",
+  "Survivor Texas (S7) Winner",
+  "2nd Degree Black Belt",
+  "National Qualifier — Duet Scene & Solo Monologue Acting",
+];
+
+const INTERESTS = [
+  "Theatre/Acting", "Speedcubing", "Ultimate Frisbee", "Derivatives Trading",
+  "Poker", "Charlotte/Kansas City Sports", "Theta Tau", "Delta Epsilon Psi",
+];
+
+/* =========================================================================
+   RENDER — no need to touch below this line.
+   ========================================================================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const tags = list => (list || []).map(t => `<li class="tag mono">${esc(t)}</li>`).join("");
+const bullets = list => list.map(b => `<li>${esc(b)}</li>`).join("");
+
+$("contact").innerHTML = CONTACT.map(c => `
+  <li><a class="contact-link" href="${esc(c.href)}"${c.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>
+    <span class="contact-icon mono">${esc(c.icon)}</span><span>${esc(c.label)}</span>
+  </a></li>`).join("");
+
+$("kpis").innerHTML = KPIS.map(k => `
+  <div class="kpi tone-${esc(k.tone)}">
+    <span class="kpi-value mono">${esc(k.value)}</span>
+    <span class="kpi-label">${esc(k.label)}</span>
+  </div>`).join("");
+
+// duplicated once so the marquee loops seamlessly
+$("ticker").innerHTML = [0, 1].map(() =>
+  TICKER.map(t => `<span class="tick mono">${esc(t)}</span>`).join("")
+).join("");
+
+$("coursework").innerHTML = tags(COURSEWORK);
+$("interests").innerHTML = tags(INTERESTS);
+$("awards").innerHTML = AWARDS.map(a => `<li>${esc(a)}</li>`).join("");
+
+$("experience-list").innerHTML = EXPERIENCE.map(j => `
+  <article class="panel job">
+    <div class="job-head">
+      <div>
+        <h3 class="job-role">${esc(j.role)}</h3>
+        <p class="job-org">${esc(j.org)}</p>
+      </div>
+      <span class="pill mono${j.current ? " pill-live" : ""}">${esc(j.period)}</span>
+    </div>
+    <ul class="bullets">${bullets(j.bullets)}</ul>
+    <ul class="tags">${tags(j.tags)}</ul>
+  </article>`).join("");
+
+$("projects-list").innerHTML = PROJECTS.map(p => `
+  <article class="panel project">
+    <div class="job-head">
+      <h3 class="card-title">${esc(p.name)}</h3>
+      <span class="pill mono">${esc(p.period)}</span>
+    </div>
+    <ul class="bullets">${bullets(p.bullets)}</ul>
+    <ul class="tags">${tags(p.tags)}</ul>
+  </article>`).join("");
+
+$("certs-list").innerHTML = CERTIFICATIONS.map(c => `
+  <article class="panel badge">
+    <div class="badge-art">
+      <img src="${esc(c.img)}" alt="${esc(c.name)} badge"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'badge-fallback mono',textContent:'${esc(c.issuer).toUpperCase()}'}))">
+    </div>
+    <h3 class="badge-name">${esc(c.name)}</h3>
+    <p class="badge-issuer mono">${esc(c.issuer)}</p>
+  </article>`).join("");
+
+$("skills-list").innerHTML = SKILLS.map(s => `
+  <article class="panel">
+    <h3 class="card-title">${esc(s.group)}</h3>
+    <ul class="tags">${tags(s.items)}</ul>
+  </article>`).join("");
+
+$("year").textContent = new Date().getFullYear();
+
+// mobile nav
+const nav = $("nav"), toggle = $("navToggle");
+const setNav = open => { nav.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open); };
+toggle.addEventListener("click", () => setNav(!nav.classList.contains("open")));
+nav.addEventListener("click", e => { if (e.target.tagName === "A") setNav(false); });
+</script>
+</body>
+</html>
