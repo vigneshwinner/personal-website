@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07090d;
+  --color-grid: #0d1118;
+  --color-panel: #0e1218;
+  --color-panel-2: #131924;
+  --color-line: #1d2431;
+  --color-line-soft: #161c27;
+
+  --color-fg: #e7ecf3;
+  --color-dim: #8b97a8;
+  --color-mute: #5d6879;
+
+  --color-term-green: #00e58f;
+  --color-term-amber: #ffb02e;
+  --color-term-blue: #4da3ff;
+
+  --font-sans: "Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ink text-fg font-sans text-base leading-relaxed;
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+      radial-gradient(900px 480px at 50% -10%, rgb(0 229 143 / 0.07), transparent 70%);
+    background-size: 56px 56px, 56px 56px, 100% 100%;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-[3px] outline-term-blue rounded;
+  }
+}
+
+@layer components {
+  /* Repeated dashboard surfaces. Everything else is utilities in the JSX. */
+  .panel {
+    @apply rounded-[10px] border border-line p-[1.125rem] transition
+           duration-200 md:p-6;
+    background: linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+  }
+  .panel:hover {
+    @apply border-[#2b3446];
+    box-shadow: 0 0 0 1px rgb(0 229 143 / 0.06), 0 12px 30px -18px rgb(0 229 143 / 0.5);
+  }
+
+  .tag {
+    @apply rounded-md border border-line bg-white/2 px-[0.55rem] py-[0.28rem]
+           font-mono text-[0.72rem] text-dim transition
+           hover:border-term-green/40 hover:bg-term-green/7 hover:text-term-green;
+  }
+
+  .pill {
+    @apply self-start whitespace-nowrap rounded-full border border-line bg-white/2
+           px-[0.6rem] py-[0.3rem] font-mono text-[0.7rem] tracking-wide text-dim;
+  }
+  .pill-live {
+    @apply border-term-green/35 bg-term-green/7 text-term-green;
+  }
+
+  .bullets li {
+    @apply relative max-w-[74ch] pl-[1.1rem] text-[0.92rem] text-dim;
+  }
+  .bullets li::before {
+    content: "▸";
+    @apply absolute left-0 -top-px font-mono text-[0.7rem] text-term-green;
+  }
+
+  .checklist li {
+    @apply relative pl-[1.35rem] text-[0.92rem] text-dim;
+  }
+  .checklist li::before {
+    content: "✓";
+    @apply absolute left-0 font-mono text-[0.8rem] text-term-amber;
+  }
+}
+
+@keyframes scroll-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: scroll-ticker 55s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- print --- */
+@media print {
+  .no-print { display: none !important; }
+
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  * {
+    color: #222 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-color: #bbb !important;
+  }
+  h1, h2, h3, .print-strong { color: #000 !important; }
+
+  .panel {
+    background: #fff !important;
+    border: 1px solid #bbb !important;
+    border-radius: 4px;
+    padding: 0.5rem 0.6rem;
+    break-inside: avoid;
+  }
+  section { break-inside: avoid; margin-top: 1rem !important; }
+  .tag, .pill { background: none !important; min-height: 0; }
+  .bullets li::before, .checklist li::before { color: #666 !important; }
+}
