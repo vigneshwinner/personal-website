@@ -3,6 +3,7 @@ import Bullets from "../components/Bullets.astro";
 import Fallback from "../components/Fallback.astro";
 import Section from "../components/Section.astro";
 import Tags from "../components/Tags.astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import {
   AWARDS, CERTIFICATIONS, CONTACT, COURSEWORK, EDUCATION, EXPERIENCE,
   INTERESTS, KPIS, NAV, PROFILE, PROJECTS, SKILLS, TICKER,
@@ -32,6 +33,7 @@ const TONE = {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <SpeedInsights />
   </head>
 
   <body>

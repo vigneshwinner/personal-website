@@ -11,5 +11,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview --port 4000"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
   }
 }
