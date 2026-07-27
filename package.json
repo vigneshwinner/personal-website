@@ -13,6 +13,7 @@
     "preview": "astro preview --port 4000"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0"
   }
 }
