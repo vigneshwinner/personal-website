@@ -261,7 +261,7 @@ export const INTERESTS = [
 
 /* The scene list. `act` is the roman numeral shown in the rail. */
 export const NAV = [
-  { id: "title-page", act: "—", label: "Title Page" },
+  { id: "slate", act: "—", label: "The Slate" },
   { id: "act-i", act: "I", label: "Training" },
   { id: "act-ii", act: "II", label: "The Roles" },
   { id: "act-iii", act: "III", label: "The Models" },
