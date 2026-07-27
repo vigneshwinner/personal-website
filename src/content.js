@@ -251,7 +251,7 @@ export const NAV = [
   { id: "opening", act: "—", label: "Opening Titles" },
   { id: "act-i", act: "I", label: "Training" },
   { id: "act-ii", act: "II", label: "The Roles" },
-  { id: "act-iii", act: "III", label: "The Models" },
+  { id: "act-iii", act: "III", label: "The Projects" },
   { id: "act-iv", act: "IV", label: "The Craft" },
   { id: "end-credits", act: "—", label: "End Credits" },
 ];
