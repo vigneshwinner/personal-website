@@ -1,0 +1,13 @@
+---
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="mt-10 lg:mt-14">
+  <h2
+    class="mb-4 flex items-baseline gap-2 border-b border-line pb-2.5 text-[1.15rem] font-bold tracking-tight md:text-[1.3rem]"
+  >
+    <span class="font-mono text-term-green">#</span>
+    {title}
+  </h2>
+  <slot />
+</section>

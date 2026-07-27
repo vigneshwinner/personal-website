@@ -1,0 +1,13 @@
+---
+/* Renders a placeholder tile when the image file is missing.
+   The swap is done by the fallback script in index.astro. */
+const { src, alt, class: className, fallbackClass, fallbackText } = Astro.props;
+---
+
+<img
+  src={src}
+  alt={alt}
+  class={className}
+  data-fallback-class={fallbackClass}
+  data-fallback-text={fallbackText}
+/>

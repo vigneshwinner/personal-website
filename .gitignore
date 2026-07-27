@@ -1,5 +1,4 @@
 node_modules/
 .gstack/
 dist/
-resume/
-images/
+.astro/

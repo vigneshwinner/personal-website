@@ -1,6 +1,6 @@
 # personal-website
 
-Personal resume site for Vignesh Winner. React + Vite + Tailwind CSS, run with Bun.
+Personal resume site for Vignesh Winner. Astro + Tailwind CSS, run with Bun.
 
 ## Run it
 
@@ -15,18 +15,18 @@ bun start        # → http://localhost:4000
 | `bun run build` | Production build into `dist/` |
 | `bun run preview` | Serve the built `dist/` on :4000 |
 
-Scripts run Vite through Bun (`bun --bun vite`) rather than Node. That's deliberate: Vite 8's bundler needs Node ≥22, and this machine has 20.11. Running it on Bun sidesteps the Node version entirely. If you later switch to Node ≥22, you can drop the `bun --bun` prefix.
+The build ships zero JavaScript framework — Astro renders every section to static HTML at build time. The only client script is ~15 lines inlined in the page for the mobile nav toggle and the missing-image fallback.
 
 ## Layout
 
 ```
-index.html        Vite entry point
-src/content.js    ← all site content lives here
-src/App.jsx       components that render the content
-src/index.css     Tailwind theme tokens, component classes, print styles
-vite.config.js    Vite config (publicDir points at images/)
-images/           static assets, served from the root
-resume/           source resume (PDF + extracted markdown)
+src/pages/index.astro   the page: head, all sections, the two client scripts
+src/components/         Section, Tags, Bullets, Fallback
+src/content.js          ← all site content lives here
+src/index.css           Tailwind theme tokens, component classes, print styles
+astro.config.mjs        Astro config (publicDir points at images/)
+images/                 static assets, served from the root
+resume/                 source resume (PDF + extracted markdown)
 ```
 
 ## Updating content
@@ -62,7 +62,7 @@ Adding a job:
 
 ## Images
 
-`vite.config.js` sets `publicDir: "images"`, so everything in `images/` serves from the root and gets copied into `dist/` on build:
+`astro.config.mjs` sets `publicDir: "images"`, so everything in `images/` serves from the root and gets copied into `dist/` on build:
 
 - `images/profile/profile.png` → `/profile/profile.png`
 - `images/certifications/badge.png` → `/certifications/badge.png`
@@ -78,8 +78,7 @@ Adding a job:
 
 ## History
 
-An earlier plain HTML/CSS version lived in `site/` with a small Bun static server (`serve.ts`). It was replaced by this React build. To get it back:
+Two earlier versions:
 
-```bash
-git checkout 5423cef -- site serve.ts
-```
+- Plain HTML/CSS in `site/` with a small Bun static server — `git checkout 400f683 -- site serve.ts`
+- React + Vite — `git checkout 65152b7 -- index.html vite.config.js src/App.jsx src/main.jsx`
