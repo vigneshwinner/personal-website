@@ -2,7 +2,7 @@
 import Fallback from "../components/Fallback.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import {
-  AWARDS, CERTIFICATIONS, CLOSER, COLD_OPEN, CONTACT, CONTINUITY, COURSEWORK,
+  AWARDS, CERTIFICATIONS, CLOSER, CONTACT, CONTINUITY, COURSEWORK,
   EDUCATION, EXPERIENCE, INTERESTS, NAV, PROFILE, PROJECTS, REVISIONS, SKILLS,
 } from "../content.js";
 import "../index.css";
@@ -64,8 +64,8 @@ const YEAR = new Date().getFullYear();
   </head>
 
   <body>
-    <a href="#cold-open" class="cue cue-solid no-print absolute left-[-9999px] top-0 z-[100] focus:left-2 focus:top-2">
-      Skip to script
+    <a href="#title-page" class="cue cue-solid no-print absolute left-[-9999px] top-0 z-[100] focus:left-2 focus:top-2">
+      Skip to content
     </a>
 
     <!-- ============================================================== rail -->
@@ -76,7 +76,7 @@ const YEAR = new Date().getFullYear();
              border-r border-[var(--color-rule)] px-6 py-8 lg:flex"
     >
       <div>
-        <a href="#cold-open" class="block">
+        <a href="#title-page" class="block">
           <span class="label block">SHOOTING SCRIPT</span>
           <span class="slug mt-1 block text-[0.92rem] leading-snug">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</span>
         </a>
@@ -106,7 +106,7 @@ const YEAR = new Date().getFullYear();
       class="act no-print sticky top-0 z-40 border-b border-[var(--color-rule)] lg:hidden"
     >
       <div class="flex min-h-14 items-center justify-between px-4">
-        <a href="#cold-open" class="slug text-[0.78rem]">Vignesh Winner</a>
+        <a href="#title-page" class="slug text-[0.78rem]">Vignesh Winner</a>
         <button
           type="button"
           id="scenes-toggle"
@@ -131,42 +131,21 @@ const YEAR = new Date().getFullYear();
 
     <main class="lg:pl-56">
       <!-- ======================================================= cold open -->
-      <section id="cold-open" class="act px-4 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
+      <section id="title-page" class="act px-4 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
         <div class="wrap">
           <p class="label page-no absolute right-0 top-0">1</p>
 
-          <!-- The page itself: the most characteristic thing in the room. -->
-          <div class="gut mt-8">
-            <p class="label leading-loose">
-              Cold open<br />Sc. 1<br />Draft — current
-            </p>
-            <div class="script script-page px-5 py-8 md:px-10 md:py-12">
-              {
-                COLD_OPEN.map((l) => (
-                  <p
-                    class={{
-                      scene: "sp-scene",
-                      action: "sp-action",
-                      character: "sp-char",
-                      paren: "sp-paren",
-                      dialogue: "sp-dial",
-                    }[l.type]}
-                  >
-                    {l.text}
-                  </p>
-                ))
-              }
+          <div class="gut mt-8 items-end">
+            <div>
+              <Fallback
+                src={PROFILE.photo}
+                alt={`Headshot of ${PROFILE.name}`}
+                class="w-full max-w-[8.5rem] border border-[var(--color-rule)] object-cover md:aspect-[4/5]"
+                fallbackClass="grid aspect-[4/5] w-full max-w-[8.5rem] place-items-center border border-[var(--color-rule)] font-script text-[1.6rem] font-bold"
+                fallbackText={PROFILE.initials}
+              />
+              <p class="label mt-2">Headshot</p>
             </div>
-          </div>
-
-          <div class="gut mt-14 items-end md:mt-20">
-            <Fallback
-              src={PROFILE.photo}
-              alt={`Portrait of ${PROFILE.name}`}
-              class="size-24 w-full max-w-[8.5rem] border border-[var(--color-rule)] object-cover grayscale md:size-auto md:aspect-[4/5]"
-              fallbackClass="grid size-24 w-full max-w-[8.5rem] place-items-center border border-[var(--color-rule)] font-script text-[1.6rem] font-bold md:aspect-[4/5] md:size-auto"
-              fallbackText={PROFILE.initials}
-            />
             <div class="min-w-0">
               <h1 class="title">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</h1>
               <p class="label mt-4 leading-relaxed">{PROFILE.billing}</p>

@@ -24,17 +24,6 @@ export const CONTACT = [
   { label: "/vigneshwinner", href: "https://github.com/vigneshwinner", role: "GITHUB" },
 ];
 
-/* The hero. A formatted script page whose stage directions are quant output.
-   type: "scene" | "action" | "character" | "paren" | "dialogue" */
-export const COLD_OPEN = [
-  { type: "scene", text: "INT. SUPPLY, TRADING & SHIPPING — 05:40 CT" },
-  { type: "action", text: "Six screens. The forward curve is in contango. A model finishes fitting; residuals settle inside the band." },
-  { type: "character", text: "Vignesh Winner" },
-  { type: "paren", text: "(reading the backtest)" },
-  { type: "dialogue", text: "Sharpe one-point-one. Ship it." },
-  { type: "action", text: "He does not look up." },
-];
-
 /* Script revision stock, in industry order. Index 0 is the original draft. */
 export const REVISIONS = [
   { label: "PRODUCTION WHITE", stock: "#F2F2EE" },
@@ -272,7 +261,7 @@ export const INTERESTS = [
 
 /* The scene list. `act` is the roman numeral shown in the rail. */
 export const NAV = [
-  { id: "cold-open", act: "—", label: "Cold Open" },
+  { id: "title-page", act: "—", label: "Title Page" },
   { id: "act-i", act: "I", label: "Training" },
   { id: "act-ii", act: "II", label: "The Roles" },
   { id: "act-iii", act: "III", label: "The Models" },
