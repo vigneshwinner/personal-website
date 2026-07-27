@@ -13,31 +13,18 @@ export const PROFILE = {
   photo: "/profile/profile.png",
   billing: "B.S. COMPUTATIONAL ENGINEERING · B.S. MATHEMATICS · UT AUSTIN — MAY 2027",
   location: "Austin, TX",
-  sides: "/resume/Vignesh_Winner_Resume.pdf",
-  availability: "AVAILABLE FOR BOOKING — SUMMER 2027",
+  resume: "/resume/Vignesh_Winner_Resume.pdf",
+  availability: "AVAILABLE FROM MAY 2027",
 };
 
 export const CONTACT = [
   { label: "vigneshwinner@utexas.edu", href: "mailto:vigneshwinner@utexas.edu", role: "EMAIL" },
-  { label: "469-369-4441", href: "tel:+14693694441", role: "PHONE" },
-  { label: "/in/vigneshwinner", href: "https://linkedin.com/in/vigneshwinner", role: "LINKEDIN" },
-  { label: "/vigneshwinner", href: "https://github.com/vigneshwinner", role: "GITHUB" },
+  { label: "469-333-1796", href: "tel:+14693331796", role: "PHONE" },
+  { label: "vigneshwinner", href: "https://linkedin.com/in/vigneshwinner", role: "LINKEDIN" },
+  { label: "vigneshwinner", href: "https://github.com/vigneshwinner", role: "GITHUB" },
 ];
 
-/* Script revision stock, in industry order. Index 0 is the original draft. */
-export const REVISIONS = [
-  { label: "PRODUCTION WHITE", stock: "#F2F2EE" },
-  { label: "BLUE PAGES", stock: "#B9CEDE" },
-  { label: "PINK PAGES", stock: "#E9BFCB" },
-  { label: "YELLOW PAGES", stock: "#E7D89B" },
-  { label: "GREEN PAGES", stock: "#B7CFB7" },
-  { label: "GOLDENROD PAGES", stock: "#E0A83C" },
-  { label: "BUFF PAGES", stock: "#E4D6B4" },
-  { label: "SALMON PAGES", stock: "#EFB9A6" },
-  { label: "CHERRY PAGES", stock: "#C8455B" },
-];
-
-/* Slate log along the foot of the dark acts. Script-supervisor notation. */
+/* Verified results, run along the foot of the dark acts. */
 export const CONTINUITY = [
   "SHARPE 1.10", "SORTINO 1.30", "OLS FAIR VALUE ×5", "XGBOOST OOS 57.8%",
   "CAGR 13.0%", "WALK-FORWARD 498 FOLDS", "ETF MEDIAN SHARPE +1.04",
@@ -123,7 +110,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    slug: "EXT. TEXAS SPACECRAFT LABORATORIES — LOW EARTH ORBIT",
+    slug: "EXT. TEXAS SPACECRAFT LABORATORIES — MISSION ANALYSIS",
     role: "Flight Dynamics Lead",
     org: "Texas Spacecraft Laboratories",
     period: "January 2024 — Present",
@@ -261,10 +248,10 @@ export const INTERESTS = [
 
 /* The scene list. `act` is the roman numeral shown in the rail. */
 export const NAV = [
-  { id: "slate", act: "—", label: "The Slate" },
+  { id: "opening", act: "—", label: "Opening Titles" },
   { id: "act-i", act: "I", label: "Training" },
   { id: "act-ii", act: "II", label: "The Roles" },
   { id: "act-iii", act: "III", label: "The Models" },
-  { id: "act-iv", act: "IV", label: "The Instrument" },
+  { id: "act-iv", act: "IV", label: "The Craft" },
   { id: "end-credits", act: "—", label: "End Credits" },
 ];

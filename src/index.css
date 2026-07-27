@@ -12,7 +12,7 @@
   --color-stock: #e6e7e4;       /* script bond — cool grey-white, not cream */
   --color-ribbon: #1a1815;      /* typewriter ribbon */
   --color-houselight: #14100d;  /* a warm black: theatre with the ghost light on */
-  --color-goldenrod: #e0a83c;   /* ghost light / revision stock / amber terminal */
+  --color-goldenrod: #e0a83c;   /* ghost light and amber terminal, one hue */
   --color-cherry: #c8455b;      /* down + risk only */
   --color-revblue: #9fb6c9;
 
@@ -155,6 +155,7 @@
     padding: 1.75rem 0 1.9rem 1.5rem;
     border-top: 1px solid var(--color-hair);
   }
+  /* One marker per role, fading with age. The only thing its shade means. */
   .rev::before {
     content: "";
     position: absolute;
@@ -162,17 +163,8 @@
     top: 1.75rem;
     bottom: 1.9rem;
     width: 4px;
-    background: var(--stock-color, var(--color-rule));
-    box-shadow: 0 0 0 1px rgb(26 24 21 / 0.14);
-  }
-
-  /* The paper stock itself, shown once in the margin. */
-  .stock-chip {
-    display: inline-block;
-    width: 100%;
-    height: 0.45rem;
-    background: var(--stock-color, var(--color-rule));
-    box-shadow: 0 0 0 1px rgb(26 24 21 / 0.14);
+    background: var(--color-accent);
+    opacity: var(--spine, 1);
   }
 
   /* The change log doubles as a diff and as a revision mark. */
@@ -226,19 +218,19 @@
     background: linear-gradient(180deg, #e6e7e4 0%, #14100d 100%);
   }
 
-  /* ----------------------------------------------------- continuity strip */
+  /* ------------------------------------------------------- results strip */
 
-  .slate {
+  .strip {
     overflow: hidden;
     border-top: 1px solid var(--color-hair);
     border-bottom: 1px solid var(--color-hair);
   }
-  .slate-track {
+  .strip-track {
     display: inline-flex;
     white-space: nowrap;
-    animation: slate-roll 64s linear infinite;
+    animation: strip-roll 64s linear infinite;
   }
-  .slate:hover .slate-track { animation-play-state: paused; }
+  .strip:hover .strip-track { animation-play-state: paused; }
 
   /* ------------------------------------------------------------ the rail */
 
@@ -289,7 +281,7 @@
   }
 }
 
-@keyframes slate-roll {
+@keyframes strip-roll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
@@ -301,7 +293,7 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .slate-track { animation: none; }
+  .strip-track { animation: none; }
   .rev-diff { opacity: 1; }
 }
 

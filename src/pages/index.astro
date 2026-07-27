@@ -3,14 +3,15 @@ import Fallback from "../components/Fallback.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import {
   AWARDS, CERTIFICATIONS, CLOSER, CONTACT, CONTINUITY, COURSEWORK,
-  EDUCATION, EXPERIENCE, INTERESTS, NAV, PROFILE, PROJECTS, REVISIONS, SKILLS,
+  EDUCATION, EXPERIENCE, INTERESTS, NAV, PROFILE, PROJECTS, SKILLS,
 } from "../content.js";
 import "../index.css";
 
-/* Revision stock runs oldest-first, so the last role in the array prints on
-   production white and the newest one is the latest revision. */
-const revisionOf = (i) => REVISIONS[EXPERIENCE.length - 1 - i];
-const revisionNo = (i) => EXPERIENCE.length - 1 - i;
+/* Roles are listed newest-first, so counting from the end gives each one its
+   draft number — the oldest is the first draft. The marker beside a role fades
+   with age, which is the only thing its shade is asked to mean. */
+const draftNo = (i) => EXPERIENCE.length - i;
+const recency = (i) => (1 - i / EXPERIENCE.length).toFixed(2);
 
 /* What this revision added to the record — every tag not seen in any earlier
    role. Additions only: several roles overlap in time, so a tag missing from
@@ -64,7 +65,7 @@ const YEAR = new Date().getFullYear();
   </head>
 
   <body>
-    <a href="#slate" class="cue cue-solid no-print absolute left-[-9999px] top-0 z-[100] focus:left-2 focus:top-2">
+    <a href="#opening" class="cue cue-solid no-print absolute left-[-9999px] top-0 z-[100] focus:left-2 focus:top-2">
       Skip to content
     </a>
 
@@ -76,7 +77,7 @@ const YEAR = new Date().getFullYear();
              border-r border-[var(--color-rule)] px-6 py-8 lg:flex"
     >
       <div>
-        <a href="#slate" class="block">
+        <a href="#opening" class="block">
           <span class="label block">SHOOTING SCRIPT</span>
           <span class="slug mt-1 block text-[0.92rem] leading-snug">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</span>
         </a>
@@ -106,7 +107,7 @@ const YEAR = new Date().getFullYear();
       class="act no-print sticky top-0 z-40 border-b border-[var(--color-rule)] lg:hidden"
     >
       <div class="flex min-h-14 items-center justify-between px-4">
-        <a href="#slate" class="slug text-[0.78rem]">Vignesh Winner</a>
+        <a href="#opening" class="slug text-[0.78rem]">Vignesh Winner</a>
         <button
           type="button"
           id="scenes-toggle"
@@ -130,8 +131,8 @@ const YEAR = new Date().getFullYear();
     </header>
 
     <main class="lg:pl-56">
-      <!-- =========================================================== slate -->
-      <section id="slate" class="act px-4 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
+      <!-- ================================================= opening titles -->
+      <section id="opening" class="act px-4 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
         <div class="wrap">
           <p class="label page-no absolute right-0 top-0">1</p>
 
@@ -155,8 +156,8 @@ const YEAR = new Date().getFullYear();
           <div class="gut mt-8">
             <span class="hidden md:block" />
             <div class="flex flex-wrap gap-3">
-              <a class="cue cue-solid" href={PROFILE.sides} download>Print sides <span aria-hidden="true">↓</span></a>
-              <a class="cue" href="#end-credits">Casting <span aria-hidden="true">→</span></a>
+              <a class="cue cue-solid" href={PROFILE.resume} download>Download résumé <span aria-hidden="true">↓</span></a>
+              <a class="cue" href="#end-credits">Get in touch <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -171,7 +172,7 @@ const YEAR = new Date().getFullYear();
           <p class="slug mt-6 text-[var(--color-accent)]">{EDUCATION.slug}</p>
 
           <div class="gut mt-12">
-            <p class="label">The conservatory</p>
+            <p class="label">Degrees</p>
             <div>
               <ul class="grid gap-1.5">
                 {EDUCATION.degrees.map((d) => <li class="action text-[var(--color-ink)]">{d}</li>)}
@@ -208,26 +209,23 @@ const YEAR = new Date().getFullYear();
           <p class="label">Act II</p>
           <h2 class="title mt-2">The Roles</h2>
           <p class="action mt-6">
-            Six revisions of the same script. Each role prints on its own paper stock, in the order a
-            production actually uses them — production white first, the current draft last.
+            Every role is a revision of the same script. Newest draft first — the marker beside each
+            one fades as the pages get older, and the line at the foot says what that revision added.
           </p>
 
           <div class="mt-12">
             {
               EXPERIENCE.map((j, i) => {
-                const rev = revisionOf(i);
-                const no = revisionNo(i);
+                const no = draftNo(i);
                 const added = additions(i);
                 return (
-                  <article class="rev gut" style={`--stock-color:${rev.stock}`} tabindex="0">
+                  <article class="rev gut" style={`--spine:${recency(i)}`} tabindex="0">
                     <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:block">
-                      <span class="stock-chip mb-2 hidden md:block" aria-hidden="true" />
                       <p class="label leading-snug">
-                        {no === 0 ? rev.label : `Rev. ${no}`}
-                        <span class="hidden md:inline"><br />{no === 0 ? "" : rev.label}</span>
+                        {no === 1 ? "First draft" : `Revision ${no}`}
                       </p>
                       <span class={`chip mt-3 inline-block ${j.current ? "chip-on" : ""}`}>
-                        {j.current ? "Shooting" : "In the can"}
+                        {j.current ? "Now playing" : "Wrapped"}
                       </span>
                       <p class="label mt-3 leading-snug">{j.period}</p>
                     </div>
@@ -241,14 +239,14 @@ const YEAR = new Date().getFullYear();
                       </ul>
 
                       <p class="action mt-5 text-[0.8rem] uppercase tracking-[0.08em]">
-                        <span class="label mr-3">Setup</span>
+                        <span class="label mr-3">Stack</span>
                         {j.tags.join("  ·  ")}
                       </p>
 
                       <p class="rev-diff mt-3 text-[0.72rem] uppercase tracking-[0.12em]">
                         {added.length
-                          ? `New in this revision  ${added.map((t) => `+ ${t}`).join("  ")}`
-                          : "Original draft — no prior pages"}
+                          ? `Added in this revision  ${added.map((t) => `+ ${t}`).join("  ")}`
+                          : "First draft — nothing before it"}
                       </p>
                     </div>
                   </article>
@@ -272,18 +270,13 @@ const YEAR = new Date().getFullYear();
           <p class="label page-no absolute right-0 top-0">4</p>
           <p class="label">Act III</p>
           <h2 class="title mt-2">The Models</h2>
-          <p class="slug mt-6 text-[var(--color-accent)]">EXT. RESEARCH — CONTINUOUS</p>
+          <p class="slug mt-6 text-[var(--color-accent)]">EXT. RESEARCH — NIGHTS AND WEEKENDS</p>
 
           <div class="mt-12 grid gap-4 md:grid-cols-2">
             {
               PROJECTS.map((p, i) => (
                 <article class="tear">
-                  <div class="flex items-baseline justify-between gap-4">
-                    <span class="label">
-                      SC {String((i + 1) * 3).padStart(2, "0")} · TK {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span class="label">{p.period}</span>
-                  </div>
+                  <p class="label">{p.period}</p>
 
                   <h3 class="slug text-[0.9rem] leading-snug">{p.name}</h3>
 
@@ -340,17 +333,14 @@ const YEAR = new Date().getFullYear();
         </div>
       </section>
 
-      <!-- ================================================ continuity strip -->
-      <div class="slate act act-dark no-print py-2" aria-hidden="true">
-        <div class="slate-track">
+      <!-- =================================================== results strip -->
+      <div class="strip act act-dark no-print py-2" aria-hidden="true">
+        <div class="strip-track">
           {
             [0, 1].map(() =>
-              CONTINUITY.map((c, i) => (
+              CONTINUITY.map((c) => (
                 <span class="label px-6 text-[0.64rem]">
-                  <span class="text-[var(--color-muted)]">
-                    SC {String(i + 4).padStart(2, "0")} TK {String((i % 3) + 1).padStart(2, "0")}
-                  </span>
-                  <span class="ml-3 text-[var(--color-ink)]">{c}</span>
+                  <span class="text-[var(--color-ink)]">{c}</span>
                   <span class="ml-2 text-[var(--color-accent)]">✔</span>
                 </span>
               )),
@@ -364,8 +354,8 @@ const YEAR = new Date().getFullYear();
         <div class="wrap">
           <p class="label page-no absolute right-0 top-0">5</p>
           <p class="label">Act IV</p>
-          <h2 class="title mt-2">The Instrument</h2>
-          <p class="slug mt-6 text-[var(--color-accent)]">INT. GREEN ROOM — LATER</p>
+          <h2 class="title mt-2">The Craft</h2>
+          <p class="slug mt-6 text-[var(--color-accent)]">INT. AFTER HOURS — LATER</p>
 
           <div class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {
@@ -379,7 +369,7 @@ const YEAR = new Date().getFullYear();
           </div>
 
           <div class="mt-16 border-t border-[var(--color-hair)] pt-6">
-            <p class="label mb-6">Union cards</p>
+            <p class="label mb-6">Credentials</p>
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
               {
                 CERTIFICATIONS.map((c) => (
@@ -403,7 +393,7 @@ const YEAR = new Date().getFullYear();
 
           <div class="mt-16 grid gap-10 border-t border-[var(--color-hair)] pt-6 md:grid-cols-2 md:gap-12">
             <div>
-              <p class="label mb-3">Notices</p>
+              <p class="label mb-3">Awards</p>
               <ul class="grid gap-2">
                 {
                   AWARDS.map((a) => (
@@ -416,7 +406,7 @@ const YEAR = new Date().getFullYear();
               </ul>
             </div>
             <div>
-              <p class="label mb-3">Green room</p>
+              <p class="label mb-3">Off the clock</p>
               <p class="action">{INTERESTS.join(" · ")}</p>
             </div>
           </div>
@@ -427,7 +417,7 @@ const YEAR = new Date().getFullYear();
     <!-- ==================================================== end credits -->
     <footer id="end-credits" class="act act-dark lg:pl-56">
       <div class="wrap px-4 py-16 text-center md:px-10 md:py-24">
-        <p class="label">Casting</p>
+        <p class="label">Contact</p>
         <p class="slug mt-3 text-[var(--color-accent)]">{PROFILE.availability}</p>
 
         <ul class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
@@ -449,7 +439,7 @@ const YEAR = new Date().getFullYear();
         </ul>
 
         <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <a class="cue cue-solid" href={PROFILE.sides} download>Print sides <span aria-hidden="true">↓</span></a>
+          <a class="cue cue-solid" href={PROFILE.resume} download>Download résumé <span aria-hidden="true">↓</span></a>
         </div>
 
         <p class="script mt-20 text-right">
