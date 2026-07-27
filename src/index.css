@@ -1,95 +1,330 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   THE SHOOTING SCRIPT
+   Two surfaces: paper (Acts I–II) and house-dark (Acts III–IV onward).
+   Semantic tokens flip inside `.act-dark`, so every utility below it
+   repaints without a second set of classes.
+   ========================================================================= */
+
 @theme {
-  --color-ink: #07090d;
-  --color-grid: #0d1118;
-  --color-panel: #0e1218;
-  --color-panel-2: #131924;
-  --color-line: #1d2431;
-  --color-line-soft: #161c27;
+  /* Fixed palette */
+  --color-stock: #e6e7e4;       /* script bond — cool grey-white, not cream */
+  --color-ribbon: #1a1815;      /* typewriter ribbon */
+  --color-houselight: #14100d;  /* a warm black: theatre with the ghost light on */
+  --color-goldenrod: #e0a83c;   /* ghost light / revision stock / amber terminal */
+  --color-cherry: #c8455b;      /* down + risk only */
+  --color-revblue: #9fb6c9;
 
-  --color-fg: #e7ecf3;
-  --color-dim: #8b97a8;
-  --color-mute: #5d6879;
+  /* Semantic — overridden inside .act-dark */
+  --color-page: #e6e7e4;
+  --color-ink: #1a1815;
+  --color-muted: #6b6660;
+  --color-rule: #c8c6bf;
+  --color-hair: #d8d6cf;
+  --color-accent: #7a5c15;      /* goldenrod, inked down to pass AA on paper */
 
-  --color-term-green: #00e58f;
-  --color-term-amber: #ffb02e;
-  --color-term-blue: #4da3ff;
+  --font-script: "Courier Prime", ui-monospace, "Courier New", monospace;
+  --font-title: "Archivo", system-ui, -apple-system, sans-serif;
+}
 
-  --font-sans: "Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+.act-dark {
+  --color-page: #14100d;
+  --color-ink: #e6e7e4;
+  --color-muted: #8b8378;
+  --color-rule: #332b21;
+  --color-hair: #241e17;
+  --color-accent: #e0a83c;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
   }
+
   body {
-    @apply bg-ink text-fg font-sans text-base leading-relaxed;
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
-      radial-gradient(900px 480px at 50% -10%, rgb(0 229 143 / 0.07), transparent 70%);
-    background-size: 56px 56px, 56px 56px, 100% 100%;
+    @apply bg-stock font-script text-ink;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* Every act paints its own surface; the dark ones slide over the paper. */
+  .act {
+    @apply bg-page text-ink;
+  }
+
   :focus-visible {
-    @apply outline-2 outline-offset-[3px] outline-term-blue rounded;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-goldenrod);
+    color: var(--color-ribbon);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
 @layer components {
-  /* Repeated dashboard surfaces. Everything else is utilities in the JSX. */
-  .panel {
-    @apply rounded-[10px] border border-line p-[1.125rem] transition
-           duration-200 md:p-6;
-    background: linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
-  }
-  .panel:hover {
-    @apply border-[#2b3446];
-    box-shadow: 0 0 0 1px rgb(0 229 143 / 0.06), 0 12px 30px -18px rgb(0 229 143 / 0.5);
+  /* ---------------------------------------------------------- typography */
+
+  /* Act title cards. Archivo at its widest — main titles, not a serif. */
+  .title {
+    font-family: var(--font-title);
+    font-variation-settings: "wdth" 125, "wght" 700;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 7vw, 4.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
   }
 
-  .tag {
-    @apply rounded-md border border-line bg-white/2 px-[0.55rem] py-[0.28rem]
-           font-mono text-[0.72rem] text-dim transition
-           hover:border-term-green/40 hover:bg-term-green/7 hover:text-term-green;
+  /* The poster billing block: the same variable face at its narrowest. */
+  .billing {
+    font-family: var(--font-title);
+    font-variation-settings: "wdth" 62, "wght" 600;
+    text-transform: uppercase;
+    font-size: clamp(0.62rem, 1.5vw, 0.82rem);
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+    color: var(--color-muted);
   }
 
-  .pill {
-    @apply self-start whitespace-nowrap rounded-full border border-line bg-white/2
-           px-[0.6rem] py-[0.3rem] font-mono text-[0.7rem] tracking-wide text-dim;
-  }
-  .pill-live {
-    @apply border-term-green/35 bg-term-green/7 text-term-green;
-  }
-
-  .bullets li {
-    @apply relative max-w-[74ch] pl-[1.1rem] text-[0.92rem] text-dim;
-  }
-  .bullets li::before {
-    content: "▸";
-    @apply absolute left-0 -top-px font-mono text-[0.7rem] text-term-green;
+  /* Scene heading. Screenplays set these in caps, and so does this page. */
+  .slug {
+    font-family: var(--font-script);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
   }
 
-  .checklist li {
-    @apply relative pl-[1.35rem] text-[0.92rem] text-dim;
+  .label {
+    font-family: var(--font-script);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
   }
-  .checklist li::before {
-    content: "✓";
-    @apply absolute left-0 font-mono text-[0.8rem] text-term-amber;
+
+  /* Action lines hold the script page's measure. */
+  .action {
+    max-width: 61ch;
+    color: var(--color-muted);
+  }
+
+  /* Page block, and the margin gutter revision marks live in. */
+  .wrap {
+    position: relative;
+    margin-inline: auto;
+    max-width: 58rem;
+  }
+  .gut {
+    display: grid;
+    gap: 1rem 2rem;
+  }
+  @media (min-width: 768px) {
+    .gut { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  }
+
+  /* ------------------------------------------------------- the cold open */
+
+  /* A real script page: indents in `ch`, so they scale with the type. */
+  .script {
+    font-size: clamp(0.72rem, 2.1vw, 0.95rem);
+    line-height: 1.85;
+  }
+  .script-page {
+    background: #efeeea;
+    border: 1px solid var(--color-hair);
+    box-shadow: 0 1px 0 rgb(26 24 21 / 0.06), 0 18px 40px -32px rgb(26 24 21 / 0.9);
+  }
+  .script p { margin-bottom: 1.6em; }
+  .script p:last-child { margin-bottom: 0; }
+
+  .sp-scene {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .sp-action { max-width: 58ch; }
+  .sp-char {
+    margin-left: 9ch;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0;
+  }
+  .sp-paren {
+    margin-left: 6ch;
+    max-width: 24ch;
+    color: var(--color-muted);
+    margin-bottom: 0;
+  }
+  .sp-dial {
+    margin-left: 4ch;
+    max-width: 36ch;
+  }
+
+  @media (min-width: 768px) {
+    .sp-char { margin-left: 22ch; }
+    .sp-paren { margin-left: 17ch; max-width: 22ch; }
+    .sp-dial { margin-left: 11ch; max-width: 35ch; }
+  }
+
+  /* Page number, top-right, the way a script does it. */
+  .page-no::after { content: "."; }
+
+  /* --------------------------------------------------- act II · revisions */
+
+  .rev {
+    position: relative;
+    padding: 1.75rem 0 1.9rem 1.5rem;
+    border-top: 1px solid var(--color-hair);
+  }
+  .rev::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.75rem;
+    bottom: 1.9rem;
+    width: 4px;
+    background: var(--stock-color, var(--color-rule));
+    box-shadow: 0 0 0 1px rgb(26 24 21 / 0.14);
+  }
+
+  /* The paper stock itself, shown once in the margin. */
+  .stock-chip {
+    display: inline-block;
+    width: 100%;
+    height: 0.45rem;
+    background: var(--stock-color, var(--color-rule));
+    box-shadow: 0 0 0 1px rgb(26 24 21 / 0.14);
+  }
+
+  /* The change log doubles as a diff and as a revision mark. */
+  .rev-diff {
+    color: var(--color-muted);
+    opacity: 0.5;
+    transition: opacity 0.25s ease;
+  }
+  .rev:hover .rev-diff,
+  .rev:focus-within .rev-diff { opacity: 1; }
+
+  .chip {
+    font-family: var(--font-script);
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--color-rule);
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .chip-on {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  /* ------------------------------------------------- act III · tearsheets */
+
+  .tear {
+    border: 1px solid var(--color-rule);
+    padding: 1.15rem 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: border-color 0.25s ease;
+  }
+  .tear:hover { border-color: var(--color-accent); }
+
+  .metric-value {
+    font-weight: 700;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    line-height: 1.2;
+  }
+
+  /* --------------------------------------------------------- transitions */
+
+  /* FADE TO: — the top edge of the dark block, gradient into the night. */
+  .fade-to {
+    background: linear-gradient(180deg, #e6e7e4 0%, #14100d 100%);
+  }
+
+  /* ----------------------------------------------------- continuity strip */
+
+  .slate {
+    overflow: hidden;
+    border-top: 1px solid var(--color-hair);
+    border-bottom: 1px solid var(--color-hair);
+  }
+  .slate-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: slate-roll 64s linear infinite;
+  }
+  .slate:hover .slate-track { animation-play-state: paused; }
+
+  /* ------------------------------------------------------------ the rail */
+
+  .rail-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.35rem 0;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+  .rail-link:hover { color: var(--color-ink); }
+  .rail-link[aria-current="true"] { color: var(--color-accent); }
+  .rail-link[aria-current="true"] .rail-mark { opacity: 1; }
+  .rail-mark {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  /* ------------------------------------------------------------- actions */
+
+  .cue {
+    font-family: var(--font-script);
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    border: 1px solid var(--color-ink);
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .cue:hover {
+    background: var(--color-ink);
+    color: var(--color-page);
+  }
+  .cue-solid {
+    background: var(--color-ink);
+    color: var(--color-page);
+  }
+  .cue-solid:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-ribbon);
   }
 }
 
-@keyframes scroll-ticker {
+@keyframes slate-roll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
-}
-.ticker-track {
-  animation: scroll-ticker 55s linear infinite;
-}
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,34 +334,27 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .slate-track { animation: none; }
+  .rev-diff { opacity: 1; }
 }
 
 /* ---------------------------------------------------------------- print --- */
 @media print {
   .no-print { display: none !important; }
 
-  body {
+  body { font-size: 10pt; line-height: 1.4; }
+  .act, .act-dark {
+    --color-page: #fff;
+    --color-ink: #000;
+    --color-muted: #333;
+    --color-rule: #999;
+    --color-hair: #bbb;
+    --color-accent: #000;
     background: #fff !important;
-    background-image: none !important;
-    font-size: 10.5pt;
-    line-height: 1.35;
   }
-  * {
-    color: #222 !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    border-color: #bbb !important;
-  }
-  h1, h2, h3, .print-strong { color: #000 !important; }
-
-  .panel {
-    background: #fff !important;
-    border: 1px solid #bbb !important;
-    border-radius: 4px;
-    padding: 0.5rem 0.6rem;
-    break-inside: avoid;
-  }
-  section { break-inside: avoid; margin-top: 1rem !important; }
-  .tag, .pill { background: none !important; min-height: 0; }
-  .bullets li::before, .checklist li::before { color: #666 !important; }
+  .fade-to { background: #fff !important; }
+  .title { font-size: 16pt; }
+  .rev, .tear, section { break-inside: avoid; }
+  .rev-diff { opacity: 1 !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
 }

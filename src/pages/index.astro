@@ -1,20 +1,46 @@
 ---
-import Bullets from "../components/Bullets.astro";
 import Fallback from "../components/Fallback.astro";
-import Section from "../components/Section.astro";
-import Tags from "../components/Tags.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import {
-  AWARDS, CERTIFICATIONS, CONTACT, COURSEWORK, EDUCATION, EXPERIENCE,
-  INTERESTS, KPIS, NAV, PROFILE, PROJECTS, SKILLS, TICKER,
+  AWARDS, CERTIFICATIONS, CLOSER, COLD_OPEN, CONTACT, CONTINUITY, COURSEWORK,
+  EDUCATION, EXPERIENCE, INTERESTS, NAV, PROFILE, PROJECTS, REVISIONS, SKILLS,
 } from "../content.js";
 import "../index.css";
 
-const TONE = {
-  green: "border-l-term-green [&_.kpi-value]:text-term-green",
-  amber: "border-l-term-amber [&_.kpi-value]:text-term-amber",
-  blue: "border-l-term-blue [&_.kpi-value]:text-term-blue",
+/* Revision stock runs oldest-first, so the last role in the array prints on
+   production white and the newest one is the latest revision. */
+const revisionOf = (i) => REVISIONS[EXPERIENCE.length - 1 - i];
+const revisionNo = (i) => EXPERIENCE.length - 1 - i;
+
+/* What this revision added to the record — every tag not seen in any earlier
+   role. Additions only: several roles overlap in time, so a tag missing from
+   a later job does not mean it was dropped. */
+const additions = (i) => {
+  const earlier = new Set(EXPERIENCE.slice(i + 1).flatMap((j) => j.tags));
+  return EXPERIENCE[i].tags.filter((t) => !earlier.has(t));
 };
+
+/* A deterministic equity curve. Upward drift plus noise, seeded by name so
+   each tearsheet gets its own shape and it never moves between builds. */
+const curve = (seed, n = 56) => {
+  let s = seed % 2147483647 || 7;
+  let v = 0;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    s = (s * 48271) % 2147483647;
+    v += 0.045 + (s / 2147483647 - 0.5) * 0.6;
+    pts.push(v);
+  }
+  const lo = Math.min(...pts);
+  const hi = Math.max(...pts);
+  const r = hi - lo || 1;
+  return pts
+    .map((p, i) => `${((i / (n - 1)) * 100).toFixed(2)},${(29 - ((p - lo) / r) * 27).toFixed(2)}`)
+    .join(" ");
+};
+const seedOf = (s) => [...s].reduce((a, c) => a + c.charCodeAt(0) * 31, 0);
+
+const YEAR = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -22,314 +48,483 @@ const TONE = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vignesh Winner — Computational Engineering &amp; Quantitative Research</title>
+    <title>Vignesh Winner — Quantitative Research &amp; Systematic Trading</title>
     <meta
       name="description"
-      content="Vignesh Winner — UT Austin Computational Engineering &amp; Mathematics. Quantitative research, systematic trading, and software engineering."
+      content="Vignesh Winner — UT Austin Computational Engineering &amp; Mathematics. Quantitative research, systematic trading, and software engineering, told as a shooting script."
     />
+    <meta name="theme-color" content="#e6e7e4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <SpeedInsights />
   </head>
 
   <body>
-    <a
-      href="#main"
-      class="absolute left-[-9999px] top-0 z-[100] bg-term-green px-4 py-3 font-bold text-[#04120c] focus:left-2 focus:top-2"
-    >
-      Skip to content
+    <a href="#cold-open" class="cue cue-solid no-print absolute left-[-9999px] top-0 z-[100] focus:left-2 focus:top-2">
+      Skip to script
     </a>
 
-    <!-- ------------------------------------------------------------ header -->
-    <header class="no-print sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-[10px]">
-      <div
-        class="mx-auto flex min-h-14 w-full max-w-[1200px] items-center justify-between gap-4 px-4 md:px-6 lg:px-8"
-      >
-        <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight">
-          <span
-            class="grid size-[30px] place-items-center rounded-md border border-term-green bg-term-green/8 font-mono text-[0.8rem] text-term-green"
-          >
-            {PROFILE.initials}
-          </span>
-          <span>vignesh<span class="text-term-green">.winner</span></span>
+    <!-- ============================================================== rail -->
+    <!-- The scene list. A script's contents page, not a nav bar. -->
+    <aside
+      id="rail"
+      class="act no-print fixed inset-y-0 left-0 z-40 hidden w-56 flex-col justify-between
+             border-r border-[var(--color-rule)] px-6 py-8 lg:flex"
+    >
+      <div>
+        <a href="#cold-open" class="block">
+          <span class="label block">SHOOTING SCRIPT</span>
+          <span class="slug mt-1 block text-[0.92rem] leading-snug">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</span>
         </a>
 
-        <button
-          type="button"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="nav"
-          aria-label="Toggle navigation"
-          class="grid size-11 place-content-center gap-[5px] rounded-lg border border-line md:hidden"
-        >
-          {[0, 1, 2].map(() => <span class="block h-0.5 w-[18px] bg-fg" />)}
-        </button>
-
-        <nav
-          id="nav"
-          aria-label="Main"
-          class="hidden absolute inset-x-0 top-full flex-col border-b border-line bg-panel px-4 pb-4 pt-2
-                 md:static md:flex md:flex-row md:gap-1 md:border-0 md:bg-transparent md:p-0"
-        >
+        <nav aria-label="Scenes" class="mt-8">
+          <p class="label mb-3">Scenes</p>
           {
-            NAV.map((n) => (
-              <a
-                href={`#${n.id}`}
-                class="flex min-h-11 items-center border-b border-line-soft px-1 text-[0.95rem] text-dim transition hover:text-term-green
-                       md:rounded-md md:border-0 md:px-2.5 md:text-[0.85rem] md:hover:bg-term-green/7"
-              >
-                {n.label}
+            NAV.map((n, i) => (
+              <a href={`#${n.id}`} class="rail-link" data-scene={n.id}>
+                <span class="w-6 shrink-0 text-[0.66rem] tracking-[0.1em]">{n.act}</span>
+                <span class="text-[0.8rem]">{n.label}</span>
+                <span class="rail-mark ml-auto text-[0.66rem]">◂</span>
               </a>
             ))
           }
         </nav>
       </div>
+
+      <p class="label">
+        <span id="rail-page">p. 1</span> of {NAV.length}
+      </p>
+    </aside>
+
+    <!-- ====================================================== mobile header -->
+    <header
+      id="bar"
+      class="act no-print sticky top-0 z-40 border-b border-[var(--color-rule)] lg:hidden"
+    >
+      <div class="flex min-h-14 items-center justify-between px-4">
+        <a href="#cold-open" class="slug text-[0.78rem]">Vignesh Winner</a>
+        <button
+          type="button"
+          id="scenes-toggle"
+          aria-expanded="false"
+          aria-controls="scenes"
+          class="label -mr-2 flex min-h-11 items-center px-2 text-[var(--color-ink)]"
+        >
+          Scenes
+        </button>
+      </div>
+      <nav id="scenes" aria-label="Scenes" class="hidden flex-col border-t border-[var(--color-hair)] px-4 pb-3">
+        {
+          NAV.map((n) => (
+            <a href={`#${n.id}`} class="rail-link min-h-11" data-scene={n.id}>
+              <span class="w-6 shrink-0 text-[0.66rem] tracking-[0.1em]">{n.act}</span>
+              <span class="text-[0.85rem]">{n.label}</span>
+            </a>
+          ))
+        }
+      </nav>
     </header>
 
-    <!-- ------------------------------------------------------------ ticker -->
-    <div
-      class="ticker no-print overflow-hidden border-b border-line bg-gradient-to-b from-[#0b0f15] to-[#080b10] py-1.5"
-      aria-hidden="true"
-    >
-      <div class="ticker-track inline-flex whitespace-nowrap">
-        {
-          [0, 1].map(() =>
-            TICKER.map((t, i) => (
-              <span
-                class={`border-r border-line-soft px-5 font-mono text-[0.68rem] tracking-[0.09em] ${
-                  i % 3 === 0 ? "text-term-green" : i % 3 === 1 ? "text-term-amber" : "text-mute"
-                }`}
-              >
-                {t}
-              </span>
-            )),
-          )
-        }
-      </div>
-    </div>
+    <main class="lg:pl-56">
+      <!-- ======================================================= cold open -->
+      <section id="cold-open" class="act px-4 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
+        <div class="wrap">
+          <p class="label page-no absolute right-0 top-0">1</p>
 
-    <main id="main">
-      <div class="mx-auto w-full max-w-[1200px] px-4 md:px-6 lg:px-8">
-        <!-- -------------------------------------------------------- hero -->
-        <section
-          id="top"
-          class="panel mt-6 flex flex-col items-center gap-5 p-6 text-center md:flex-row md:gap-7 md:p-8 md:text-left lg:gap-10 lg:p-10"
-        >
-          <div class="relative shrink-0">
+          <!-- The page itself: the most characteristic thing in the room. -->
+          <div class="gut mt-8">
+            <p class="label leading-loose">
+              Cold open<br />Sc. 1<br />Draft — current
+            </p>
+            <div class="script script-page px-5 py-8 md:px-10 md:py-12">
+              {
+                COLD_OPEN.map((l) => (
+                  <p
+                    class={{
+                      scene: "sp-scene",
+                      action: "sp-action",
+                      character: "sp-char",
+                      paren: "sp-paren",
+                      dialogue: "sp-dial",
+                    }[l.type]}
+                  >
+                    {l.text}
+                  </p>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="gut mt-14 items-end md:mt-20">
             <Fallback
               src={PROFILE.photo}
               alt={`Portrait of ${PROFILE.name}`}
-              class="size-32 rounded-[14px] border border-line object-cover shadow-[0_0_0_4px_rgb(0_229_143_/_0.07)] md:size-[156px] lg:size-[180px]"
-              fallbackClass="grid size-32 place-items-center rounded-[14px] border border-line bg-panel-2 font-mono text-[2.2rem] font-bold text-term-green md:size-[156px] lg:size-[180px]"
+              class="size-24 w-full max-w-[8.5rem] border border-[var(--color-rule)] object-cover grayscale md:size-auto md:aspect-[4/5]"
+              fallbackClass="grid size-24 w-full max-w-[8.5rem] place-items-center border border-[var(--color-rule)] font-script text-[1.6rem] font-bold md:aspect-[4/5] md:size-auto"
               fallbackText={PROFILE.initials}
             />
-            <span
-              class="no-print absolute bottom-1.5 right-1.5 size-3 rounded-full border-2 border-panel bg-term-green shadow-[0_0_10px_var(--color-term-green)]"
-            />
-          </div>
-
-          <div>
-            <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-term-amber">
-              {PROFILE.eyebrow}
-            </p>
-            <h1
-              class="my-1.5 text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-0.03em] lg:text-5xl"
-            >
-              {PROFILE.name}
-            </h1>
-            <p class="mx-auto max-w-[68ch] text-dim md:mx-0 lg:text-[1.05rem]">{PROFILE.tagline}</p>
-
-            <ul class="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
-              {
-                CONTACT.map((c) => (
-                  <li>
-                    <a
-                      href={c.href}
-                      {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                      class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-white/[0.015] px-3 text-[0.85rem] text-dim transition
-                             hover:border-term-blue hover:bg-term-blue/8 hover:text-fg"
-                    >
-                      <span class="font-mono text-[0.78rem] text-term-blue">{c.icon}</span>
-                      {c.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </section>
-
-        <!-- -------------------------------------------------------- kpis -->
-        <section
-          aria-label="Key metrics"
-          class="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-5"
-        >
-          {
-            KPIS.map((k) => (
-              <div
-                class={`flex flex-col gap-0.5 rounded-lg border border-line border-l-[3px] bg-panel px-3.5 py-3 transition hover:-translate-y-0.5 ${TONE[k.tone]}`}
-              >
-                <span class="kpi-value font-mono text-[1.35rem] font-bold leading-tight tracking-tight">
-                  {k.value}
-                </span>
-                <span class="text-[0.72rem] text-mute">{k.label}</span>
-              </div>
-            ))
-          }
-        </section>
-
-        <!-- --------------------------------------------------- education -->
-        <Section id="education" title="Education">
-          <article class="panel">
-            <div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-4">
-              <h3 class="text-[1.15rem] font-bold tracking-tight">{EDUCATION.school}</h3>
-              <span class="pill">{EDUCATION.meta}</span>
+            <div class="min-w-0">
+              <h1 class="title">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</h1>
+              <p class="label mt-4 leading-relaxed">{PROFILE.billing}</p>
             </div>
-            <p class="mt-2 max-w-[72ch] text-[0.95rem] text-dim">{EDUCATION.degrees}</p>
+          </div>
 
-            <dl class="mt-4 grid grid-cols-3 gap-2">
-              {
-                EDUCATION.stats.map((s) => (
-                  <div class="rounded-lg border border-line-soft bg-white/[0.015] px-2.5 py-2.5">
-                    <dt class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-mute">
-                      {s.label}
-                    </dt>
-                    <dd class="font-mono text-[1.05rem] font-bold">
-                      {s.value}
-                      <span class="text-[0.75rem] font-normal text-dim">{s.of}</span>
-                    </dd>
-                  </div>
-                ))
-              }
-            </dl>
+          <div class="gut mt-8">
+            <span class="hidden md:block" />
+            <div class="flex flex-wrap gap-3">
+              <a class="cue cue-solid" href={PROFILE.sides} download>Print sides <span aria-hidden="true">↓</span></a>
+              <a class="cue" href="#end-credits">Casting <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <h4 class="mb-2 mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-mute">
-              Relevant Coursework
-            </h4>
-            <Tags items={COURSEWORK} />
-          </article>
-        </Section>
+      <!-- ======================================================== act i -->
+      <section id="act-i" class="act border-t border-[var(--color-rule)] px-4 py-16 md:px-10 md:py-24">
+        <div class="wrap">
+          <p class="label page-no absolute right-0 top-0">2</p>
+          <p class="label">Act I</p>
+          <h2 class="title mt-2">Training</h2>
+          <p class="slug mt-6 text-[var(--color-accent)]">{EDUCATION.slug}</p>
 
-        <!-- -------------------------------------------------- experience -->
-        <Section id="experience" title="Experience">
-          <div class="grid gap-3.5 2xl:grid-cols-2">
-            {
-              EXPERIENCE.map((j) => (
-                <article class="panel">
-                  <div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-4">
+          <div class="gut mt-12">
+            <p class="label">The conservatory</p>
+            <div>
+              <ul class="grid gap-1.5">
+                {EDUCATION.degrees.map((d) => <li class="action text-[var(--color-ink)]">{d}</li>)}
+              </ul>
+              <p class="label mt-3">{EDUCATION.meta}</p>
+
+              <dl class="mt-8 flex gap-10 border-t border-[var(--color-hair)] pt-5">
+                {
+                  EDUCATION.stats.map((s) => (
                     <div>
-                      <h3 class="text-[1.05rem] font-bold tracking-tight">{j.role}</h3>
-                      <p class="text-[0.88rem] text-term-blue">{j.org}</p>
+                      <dt class="label">{s.label}</dt>
+                      <dd class="mt-1 font-bold tabular-nums text-[1.6rem] leading-none">
+                        {s.value}
+                        <span class="label ml-0.5 text-[0.7rem] font-normal">{s.of}</span>
+                      </dd>
                     </div>
-                    <span class={`pill ${j.current ? "pill-live" : ""}`}>{j.period}</span>
-                  </div>
-                  <Bullets items={j.bullets} />
-                  <Tags items={j.tags} />
-                </article>
-              ))
-            }
+                  ))
+                }
+              </dl>
+            </div>
           </div>
-        </Section>
 
-        <!-- ---------------------------------------------------- projects -->
-        <Section id="projects" title="Projects">
-          <div class="grid gap-3.5 md:grid-cols-2">
+          <div class="gut mt-12 border-t border-[var(--color-hair)] pt-5">
+            <p class="label">Syllabus</p>
+            <p class="action">{COURSEWORK.join(" · ")}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= act ii -->
+      <section id="act-ii" class="act border-t border-[var(--color-rule)] px-4 py-16 md:px-10 md:py-24">
+        <div class="wrap">
+          <p class="label page-no absolute right-0 top-0">3</p>
+          <p class="label">Act II</p>
+          <h2 class="title mt-2">The Roles</h2>
+          <p class="action mt-6">
+            Six revisions of the same script. Each role prints on its own paper stock, in the order a
+            production actually uses them — production white first, the current draft last.
+          </p>
+
+          <div class="mt-12">
             {
-              PROJECTS.map((p) => (
-                <article class="panel">
-                  <div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-4">
-                    <h3 class="text-[1.02rem] font-semibold tracking-tight">{p.name}</h3>
-                    <span class="pill">{p.period}</span>
-                  </div>
-                  <Bullets items={p.bullets} />
-                  <Tags items={p.tags} />
-                </article>
-              ))
+              EXPERIENCE.map((j, i) => {
+                const rev = revisionOf(i);
+                const no = revisionNo(i);
+                const added = additions(i);
+                return (
+                  <article class="rev gut" style={`--stock-color:${rev.stock}`} tabindex="0">
+                    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:block">
+                      <span class="stock-chip mb-2 hidden md:block" aria-hidden="true" />
+                      <p class="label leading-snug">
+                        {no === 0 ? rev.label : `Rev. ${no}`}
+                        <span class="hidden md:inline"><br />{no === 0 ? "" : rev.label}</span>
+                      </p>
+                      <span class={`chip mt-3 inline-block ${j.current ? "chip-on" : ""}`}>
+                        {j.current ? "Shooting" : "In the can"}
+                      </span>
+                      <p class="label mt-3 leading-snug">{j.period}</p>
+                    </div>
+
+                    <div>
+                      <h3 class="slug text-[0.86rem]">{j.slug}</h3>
+                      <p class="label mt-1.5 tracking-[0.1em]">{j.role}</p>
+
+                      <ul class="mt-5 grid gap-3">
+                        {j.bullets.map((b) => <li class="action">{b}</li>)}
+                      </ul>
+
+                      <p class="action mt-5 text-[0.8rem] uppercase tracking-[0.08em]">
+                        <span class="label mr-3">Setup</span>
+                        {j.tags.join("  ·  ")}
+                      </p>
+
+                      <p class="rev-diff mt-3 text-[0.72rem] uppercase tracking-[0.12em]">
+                        {added.length
+                          ? `New in this revision  ${added.map((t) => `+ ${t}`).join("  ")}`
+                          : "Original draft — no prior pages"}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })
             }
           </div>
-        </Section>
+        </div>
+      </section>
 
-        <!-- ---------------------------------------------- certifications -->
-        <Section id="certifications" title="Certifications">
-          <div class="grid gap-3.5 md:grid-cols-2 lg:grid-cols-4">
+      <!-- ================================================== the lights go -->
+      <div class="fade-to h-40 px-4 md:h-56 md:px-10" aria-hidden="true">
+        <div class="wrap">
+          <p class="slug absolute right-0 top-6 text-[var(--color-ribbon)]">Fade to:</p>
+        </div>
+      </div>
+
+      <!-- ====================================================== act iii -->
+      <section id="act-iii" class="act act-dark px-4 pb-16 pt-8 md:px-10 md:pb-24">
+        <div class="wrap">
+          <p class="label page-no absolute right-0 top-0">4</p>
+          <p class="label">Act III</p>
+          <h2 class="title mt-2">The Models</h2>
+          <p class="slug mt-6 text-[var(--color-accent)]">EXT. RESEARCH — CONTINUOUS</p>
+
+          <div class="mt-12 grid gap-4 md:grid-cols-2">
             {
-              CERTIFICATIONS.map((c) => (
-                <article class="panel flex flex-col items-center gap-2.5 text-center">
-                  <div class="grid h-24 place-items-center">
-                    <Fallback
-                      src={c.img}
-                      alt={`${c.name} badge`}
-                      class="max-h-24 w-auto"
-                      fallbackClass="grid size-24 place-items-center rounded-full border border-dashed border-term-amber/45 bg-term-amber/6 font-mono text-[0.62rem] tracking-[0.1em] text-term-amber"
-                      fallbackText={c.issuer.toUpperCase()}
-                    />
+              PROJECTS.map((p, i) => (
+                <article class="tear">
+                  <div class="flex items-baseline justify-between gap-4">
+                    <span class="label">
+                      SC {String((i + 1) * 3).padStart(2, "0")} · TK {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span class="label">{p.period}</span>
                   </div>
-                  <h3 class="text-[0.92rem] font-semibold">{c.name}</h3>
-                  <p class="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-mute">
-                    {c.issuer}
-                  </p>
+
+                  <h3 class="slug text-[0.9rem] leading-snug">{p.name}</h3>
+
+                  {p.curve && (
+                    <svg
+                      viewBox="0 0 100 30"
+                      preserveAspectRatio="none"
+                      class="h-14 w-full"
+                      role="img"
+                      aria-label={`Illustrative equity curve for ${p.name}`}
+                    >
+                      <line x1="0" y1="29" x2="100" y2="29" stroke="var(--color-rule)" stroke-width="0.4" />
+                      <polyline
+                        points={curve(seedOf(p.name))}
+                        fill="none"
+                        stroke="var(--color-accent)"
+                        stroke-width="0.9"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  )}
+
+                  <dl class="flex flex-wrap gap-x-7 gap-y-3 border-y border-[var(--color-hair)] py-3">
+                    {p.metrics.map((m) => (
+                      <div>
+                        <dt class="label text-[0.62rem]">{m.label}</dt>
+                        <dd class="metric-value mt-0.5">{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <ul class="grid gap-2.5">
+                    {p.bullets.map((b) => <li class="action text-[0.88rem]">{b}</li>)}
+                  </ul>
+
+                  <p class="label mt-auto pt-1 text-[0.62rem]">{p.tags.join(" · ")}</p>
                 </article>
               ))
             }
           </div>
-        </Section>
 
-        <!-- ------------------------------------------------------ skills -->
-        <Section id="skills" title="Languages, Tools & Skills">
-          <div class="grid gap-3.5 md:grid-cols-2">
+          <!-- The closer. Both halves of the résumé, one project. -->
+          <article class="tear mt-4">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="label text-[var(--color-accent)]">{CLOSER.kicker}</span>
+              <span class="label">{CLOSER.period}</span>
+            </div>
+            <h3 class="title text-[clamp(1.6rem,5vw,2.6rem)]">{CLOSER.name}</h3>
+            <ul class="grid gap-2.5 md:grid-cols-3">
+              {CLOSER.bullets.map((b) => <li class="action text-[0.88rem]">{b}</li>)}
+            </ul>
+            <p class="label pt-1 text-[0.62rem]">{CLOSER.tags.join(" · ")}</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================ continuity strip -->
+      <div class="slate act act-dark no-print py-2" aria-hidden="true">
+        <div class="slate-track">
+          {
+            [0, 1].map(() =>
+              CONTINUITY.map((c, i) => (
+                <span class="label px-6 text-[0.64rem]">
+                  <span class="text-[var(--color-muted)]">
+                    SC {String(i + 4).padStart(2, "0")} TK {String((i % 3) + 1).padStart(2, "0")}
+                  </span>
+                  <span class="ml-3 text-[var(--color-ink)]">{c}</span>
+                  <span class="ml-2 text-[var(--color-accent)]">✔</span>
+                </span>
+              )),
+            )
+          }
+        </div>
+      </div>
+
+      <!-- ======================================================= act iv -->
+      <section id="act-iv" class="act act-dark px-4 py-16 md:px-10 md:py-24">
+        <div class="wrap">
+          <p class="label page-no absolute right-0 top-0">5</p>
+          <p class="label">Act IV</p>
+          <h2 class="title mt-2">The Instrument</h2>
+          <p class="slug mt-6 text-[var(--color-accent)]">INT. GREEN ROOM — LATER</p>
+
+          <div class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {
               SKILLS.map((s) => (
-                <article class="panel">
-                  <h3 class="text-[1.02rem] font-semibold tracking-tight">{s.group}</h3>
-                  <Tags items={s.items} />
-                </article>
+                <div class="border-t border-[var(--color-hair)] pt-4">
+                  <p class="label">{s.group}</p>
+                  <p class="action mt-2 text-[var(--color-ink)]">{s.items.join(" · ")}</p>
+                </div>
               ))
             }
           </div>
-        </Section>
 
-        <!-- ------------------------------------------------------- about -->
-        <Section id="about" title="Awards & Interests">
-          <div class="grid gap-3.5 md:grid-cols-2">
-            <article class="panel">
-              <h3 class="text-[1.02rem] font-semibold tracking-tight">Awards & Honors</h3>
-              <ul class="checklist mt-3.5 grid gap-2">
-                {AWARDS.map((a) => <li>{a}</li>)}
-              </ul>
-            </article>
-            <article class="panel">
-              <h3 class="text-[1.02rem] font-semibold tracking-tight">Interests</h3>
-              <Tags items={INTERESTS} />
-            </article>
+          <div class="mt-16 border-t border-[var(--color-hair)] pt-6">
+            <p class="label mb-6">Union cards</p>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {
+                CERTIFICATIONS.map((c) => (
+                  <div class="flex flex-col items-center gap-3 border border-[var(--color-hair)] p-4 text-center">
+                    <div class="grid h-20 place-items-center">
+                      <Fallback
+                        src={c.img}
+                        alt={`${c.name} badge`}
+                        class="max-h-20 w-auto"
+                        fallbackClass="grid size-20 place-items-center border border-dashed border-[var(--color-rule)] font-script text-[0.6rem] tracking-[0.12em] text-[var(--color-muted)]"
+                        fallbackText={c.issuer.toUpperCase()}
+                      />
+                    </div>
+                    <p class="text-[0.8rem] leading-snug">{c.name}</p>
+                    <p class="label text-[0.6rem]">{c.issuer}</p>
+                  </div>
+                ))
+              }
+            </div>
           </div>
-        </Section>
-      </div>
+
+          <div class="mt-16 grid gap-10 border-t border-[var(--color-hair)] pt-6 md:grid-cols-2 md:gap-12">
+            <div>
+              <p class="label mb-3">Notices</p>
+              <ul class="grid gap-2">
+                {
+                  AWARDS.map((a) => (
+                    <li class="flex gap-3">
+                      <span class="text-[var(--color-accent)]" aria-hidden="true">✦</span>
+                      <span class="action text-[var(--color-ink)]">{a}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div>
+              <p class="label mb-3">Green room</p>
+              <p class="action">{INTERESTS.join(" · ")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="mt-12 border-t border-line py-6 pb-10">
-      <div
-        class="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-1.5 px-4 text-center font-mono text-[0.75rem] text-dim md:flex-row md:justify-between md:px-6 lg:px-8"
-      >
-        <span>© {new Date().getFullYear()} {PROFILE.name}</span>
-        <span>{PROFILE.location}</span>
+    <!-- ==================================================== end credits -->
+    <footer id="end-credits" class="act act-dark lg:pl-56">
+      <div class="wrap px-4 py-16 text-center md:px-10 md:py-24">
+        <p class="label">Casting</p>
+        <p class="slug mt-3 text-[var(--color-accent)]">{PROFILE.availability}</p>
+
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+          {
+            CONTACT.map((c) => (
+              <li>
+                <p class="label text-[0.6rem]">{c.role}</p>
+                <a
+                  href={c.href}
+                  {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                  class="mt-1 inline-block text-[0.82rem] underline decoration-[var(--color-rule)]
+                         underline-offset-4 transition hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
+                >
+                  {c.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+          <a class="cue cue-solid" href={PROFILE.sides} download>Print sides <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <p class="script mt-20 text-right">
+          <span class="sp-scene">Fade out.</span>
+        </p>
+
+        <!-- Billing block. Same face as the act titles, at its narrowest. -->
+        <p class="billing mx-auto mt-20 max-w-[46rem] text-balance">
+          {PROFILE.name} · Quantitative research · Systematic trading · Fair-value modeling ·
+          Signal research · Production ML pipelines · Software engineering
+        </p>
+        <p class="label mt-8">© {YEAR} {PROFILE.name} · {PROFILE.location}</p>
       </div>
     </footer>
 
     <script>
-      // Mobile nav toggle.
-      const btn = document.getElementById("nav-toggle");
-      const nav = document.getElementById("nav");
+      // Mobile scene list.
+      const btn = document.getElementById("scenes-toggle");
+      const scenes = document.getElementById("scenes");
       const setOpen = (open) => {
         btn.setAttribute("aria-expanded", String(open));
-        nav.classList.toggle("hidden", !open);
-        nav.classList.toggle("flex", open);
+        scenes.classList.toggle("hidden", !open);
+        scenes.classList.toggle("flex", open);
       };
       btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
-      nav.addEventListener("click", () => setOpen(false));
+      scenes.addEventListener("click", () => setOpen(false));
+
+      // Scene tracking: marks the current scene, updates the page count, and
+      // flips the rail and mobile bar to match the surface behind them.
+      const acts = [...document.querySelectorAll("main > section, footer")];
+      const links = [...document.querySelectorAll("[data-scene]")];
+      const chrome = [document.getElementById("rail"), document.getElementById("bar")];
+      const page = document.getElementById("rail-page");
+
+      const mark = (id, dark) => {
+        links.forEach((l) => l.setAttribute("aria-current", String(l.dataset.scene === id)));
+        chrome.forEach((el) => el.classList.toggle("act-dark", dark));
+        const n = acts.findIndex((a) => a.id === id) + 1;
+        if (n) page.textContent = `p. ${n}`;
+      };
+
+      const seen = new Map();
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => seen.set(e.target, e.intersectionRatio));
+          let best = null;
+          seen.forEach((ratio, el) => {
+            if (!best || ratio > seen.get(best)) best = el;
+          });
+          if (best && seen.get(best) > 0) mark(best.id, best.classList.contains("act-dark"));
+        },
+        { threshold: [0, 0.15, 0.35, 0.6, 0.9], rootMargin: "-45% 0px -45% 0px" },
+      );
+      acts.forEach((a) => io.observe(a));
 
       // Swap missing images for their placeholder tile.
       const swap = (img) => {
