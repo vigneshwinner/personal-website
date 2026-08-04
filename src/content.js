@@ -133,7 +133,7 @@ export const PROJECTS = [
     name: "Weather-Signal Commodity Forecasting",
     period: "Fall 2025",
     curve: true,
-    github: "",
+    github: "https://github.com/vigneshwinner/TET-Weather",
     tags: ["XGBoost", "Optuna", "Walk-Forward CV", "NASA POWER"],
     bullets: [
       "Engineered 100+ features from NASA POWER weather anomalies, EIA inventory deltas, and price data to forecast weekly commodity futures returns.",
@@ -145,7 +145,7 @@ export const PROJECTS = [
     name: "ML-Driven ETF Signal Research System",
     period: "Spring 2026",
     curve: true,
-    github: "",
+    github: "https://github.com/AugustG123/Trading-Project",
     tags: ["Alpha Research", "Purged CV", "Half-Kelly", "SHAP"],
     bullets: [
       "Engineered cross-sectional and temporal features across 25 ETFs, improving signal stability under walk-forward validation and purged CV evaluation.",
@@ -156,7 +156,7 @@ export const PROJECTS = [
   {
     name: "Tax Deductibility ML Classifier",
     period: "Summer 2025",
-    github: "",
+    github: "https://github.com/vigneshwinner/tax-deductibility-classifier",
     tags: ["Flask", "scikit-learn", "TF-IDF"],
     bullets: [
       "Built and deployed a Flask-based ML pipeline using pandas and scikit-learn to classify tax-deductible purchase transactions with 89% accuracy.",
@@ -166,7 +166,7 @@ export const PROJECTS = [
   {
     name: "Space Launch Analytics API",
     period: "Spring 2025",
-    github: "",
+    github: "https://github.com/wxssbxss0/space_launches",
     tags: ["Kubernetes", "Redis", "REST", "Flask"],
     bullets: [
       "Built a containerized Flask API with Redis to analyze 4,300+ Kaggle-based space launches via REST endpoints for timelines, maps, and sector trends.",
@@ -182,7 +182,7 @@ export const CLOSER = {
   name: "Rehearse.AI",
   period: "Summer 2025",
   kicker: "THE PART THAT EXPLAINS THE REST",
-  github: "",
+  github: "https://github.com/vigneshwinner/rehearse.ai",
   tags: ["LLM", "Flask", "Redis", "Docker"],
   bullets: [
     "Developed an LLM-powered web app that analyzes uploaded scripts, infers character intent, and generates adaptive scene prompts for actor feedback.",
