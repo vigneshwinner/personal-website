@@ -3,20 +3,20 @@ import Fallback from "../components/Fallback.astro";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import {
-  AWARDS, CERTIFICATIONS, CLOSER, CONTACT, CONTINUITY, COURSEWORK,
+  AWARDS, CERTIFICATIONS, CLOSER, CONTACT, COURSEWORK,
   EDUCATION, EXPERIENCE, INTERESTS, NAV, PROFILE, PROJECTS, SKILLS,
 } from "../content.js";
 import "../index.css";
 
-/* Roles are listed newest-first, so counting from the end gives each one its
-   draft number — the oldest is the first draft. The marker beside a role fades
-   with age, which is the only thing its shade is asked to mean. */
-const draftNo = (i) => EXPERIENCE.length - i;
+/* Roles are listed newest-first, so counting from the end numbers them in the
+   order they were played. The marker beside a role fades with age, which is
+   the only thing its shade is asked to mean. */
+const roleNo = (i) => String(EXPERIENCE.length - i).padStart(2, "0");
 const recency = (i) => (1 - i / EXPERIENCE.length).toFixed(2);
 
-/* What this revision added to the record — every tag not seen in any earlier
-   role. Additions only: several roles overlap in time, so a tag missing from
-   a later job does not mean it was dropped. */
+/* What this role added to the record — every tag not seen in any earlier one.
+   Additions only: several roles overlap in time, so a tag missing from a later
+   job does not mean it was dropped. */
 const additions = (i) => {
   const earlier = new Set(EXPERIENCE.slice(i + 1).flatMap((j) => j.tags));
   return EXPERIENCE[i].tags.filter((t) => !earlier.has(t));
@@ -42,6 +42,22 @@ const curve = (seed, n = 56) => {
 };
 const seedOf = (s) => [...s].reduce((a, c) => a + c.charCodeAt(0) * 31, 0);
 
+/* Contact glyphs. Single filled path each, so they inherit currentColor. */
+const ICONS = {
+  mail: {
+    box: "0 0 16 16",
+    d: "M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697Zm6.761 4.133-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.756Zm3.436-.587L16 11.801V4.697l-5.803 3.546Z",
+  },
+  linkedin: {
+    box: "0 0 24 24",
+    d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z",
+  },
+  github: {
+    box: "0 0 24 24",
+    d: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 3-.405c1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
+  },
+};
+
 const YEAR = new Date().getFullYear();
 ---
 
@@ -50,10 +66,10 @@ const YEAR = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vignesh Winner — Quantitative Research &amp; Systematic Trading</title>
+    <title>Vignesh Winner</title>
     <meta
       name="description"
-      content="Vignesh Winner — UT Austin Computational Engineering &amp; Mathematics. Quantitative research, systematic trading, and software engineering, told as a shooting script."
+      content="Vignesh Winner — UT Austin Computational Engineering &amp; Mathematics"
     />
     <meta name="theme-color" content="#e6e7e4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,7 +96,7 @@ const YEAR = new Date().getFullYear();
     >
       <div>
         <a href="#opening" class="block">
-          <span class="label block">SHOOTING SCRIPT</span>
+          <span class="label block">The Playbill</span>
           <span class="slug mt-1 block text-[0.92rem] leading-snug">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</span>
         </a>
 
@@ -150,16 +166,18 @@ const YEAR = new Date().getFullYear();
               <p class="label mt-2">Headshot</p>
             </div>
             <div class="min-w-0">
-              <h1 class="title">{PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}</h1>
+              {/* The marquee name — it scales with the screen, not with the body copy. */}
+              <h1 class="title text-[clamp(2.1rem,9vw,7rem)]">
+                {PROFILE.name.split(" ").map((w, i) => (i ? [<br />, w] : w))}
+              </h1>
               <p class="label mt-4 leading-relaxed">{PROFILE.billing}</p>
             </div>
           </div>
 
           <div class="gut mt-8">
             <span class="hidden md:block" />
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <a class="cue cue-solid" href={PROFILE.resume} download>Download résumé <span aria-hidden="true">↓</span></a>
-              <a class="cue" href="#end-credits">Get in touch <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -175,13 +193,16 @@ const YEAR = new Date().getFullYear();
 
           <div class="gut mt-12">
             <p class="label">Degrees</p>
-            <div>
-              <ul class="grid gap-1.5">
-                {EDUCATION.degrees.map((d) => <li class="action text-[var(--color-ink)]">{d}</li>)}
-              </ul>
-              <p class="label mt-3">{EDUCATION.meta}</p>
+            {/* Degrees and the numbers sit shoulder to shoulder once there's room. */}
+            <div class="xl:flex xl:items-start xl:justify-between xl:gap-16">
+              <div>
+                <ul class="grid gap-1.5">
+                  {EDUCATION.degrees.map((d) => <li class="action text-[var(--color-ink)]">{d}</li>)}
+                </ul>
+                <p class="label mt-3">{EDUCATION.meta}</p>
+              </div>
 
-              <dl class="mt-8 flex gap-10 border-t border-[var(--color-hair)] pt-5">
+              <dl class="mt-8 flex shrink-0 gap-10 border-t border-[var(--color-hair)] pt-5 xl:mt-0 xl:border-0 xl:pt-1">
                 {
                   EDUCATION.stats.map((s) => (
                     <div>
@@ -199,7 +220,9 @@ const YEAR = new Date().getFullYear();
 
           <div class="gut mt-12 border-t border-[var(--color-hair)] pt-5">
             <p class="label">Syllabus</p>
-            <p class="action">{COURSEWORK.join(" · ")}</p>
+            <ul class="action max-w-none columns-1 gap-x-12 md:columns-2 xl:columns-3">
+              {COURSEWORK.map((c) => <li class="break-inside-avoid">{c}</li>)}
+            </ul>
           </div>
         </div>
       </section>
@@ -210,18 +233,16 @@ const YEAR = new Date().getFullYear();
           <p class="label page-no absolute right-0 top-0">3</p>
           <p class="label">Act II</p>
           <h2 class="title mt-2">The Roles</h2>
+          <p class="slug mt-6 text-[var(--color-accent)]">DRAMATIS PERSONAE — IN ORDER OF APPEARANCE</p>
 
           <div class="mt-14">
             {
               EXPERIENCE.map((j, i) => {
-                const no = draftNo(i);
                 const added = additions(i);
                 return (
                   <article class="rev gut" style={`--spine:${recency(i)}`} tabindex="0">
                     <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:block">
-                      <p class="label leading-snug">
-                        {no === 1 ? "First draft" : `Revision ${no}`}
-                      </p>
+                      <p class="label leading-snug">Role {roleNo(i)}</p>
                       <span class={`chip mt-3 inline-block ${j.current ? "chip-on" : ""}`}>
                         {j.current ? "Now playing" : "Wrapped"}
                       </span>
@@ -232,8 +253,10 @@ const YEAR = new Date().getFullYear();
                       <h3 class="slug text-[0.86rem]">{j.slug}</h3>
                       <p class="label mt-1.5 tracking-[0.1em]">{j.role}</p>
 
-                      <ul class="mt-5 grid gap-3">
-                        {j.bullets.map((b) => <li class="action">{b}</li>)}
+                      {/* Columns, not a grid: the bullets flow so no row is
+                          padded out to match its tallest neighbour. */}
+                      <ul class="mt-5 grid gap-3 xl:block xl:columns-2 xl:gap-x-12">
+                        {j.bullets.map((b) => <li class="action xl:mb-3 xl:break-inside-avoid">{b}</li>)}
                       </ul>
 
                       <p class="action mt-5 text-[0.8rem] uppercase tracking-[0.08em]">
@@ -243,8 +266,8 @@ const YEAR = new Date().getFullYear();
 
                       <p class="rev-diff mt-3 text-[0.72rem] uppercase tracking-[0.12em]">
                         {added.length
-                          ? `Added in this revision  ${added.map((t) => `+ ${t}`).join("  ")}`
-                          : "First draft — nothing before it"}
+                          ? `New in this role  ${added.map((t) => `+ ${t}`).join("  ")}`
+                          : "The first role — nothing before it"}
                       </p>
                     </div>
                   </article>
@@ -272,9 +295,24 @@ const YEAR = new Date().getFullYear();
 
           <div class="mt-12 grid gap-4 md:grid-cols-2">
             {
-              PROJECTS.map((p, i) => (
-                <article class="tear">
-                  <p class="label">{p.period}</p>
+              PROJECTS.map((p) => {
+                const Tag = p.github ? "a" : "article";
+                return (
+                <Tag
+                  class:list={["tear", p.github && "tear-link"]}
+                  {...(p.github ? { href: p.github, target: "_blank", rel: "noopener" } : {})}
+                >
+                  <div class="flex items-baseline justify-between gap-4">
+                    <p class="label">{p.period}</p>
+                    {p.github && (
+                      <span class="label flex items-center gap-2 text-[0.6rem]">
+                        Source
+                        <svg viewBox={ICONS.github.box} class="size-4 fill-current" aria-hidden="true">
+                          <path d={ICONS.github.d} />
+                        </svg>
+                      </span>
+                    )}
+                  </div>
 
                   <h3 class="slug text-[0.9rem] leading-snug">{p.name}</h3>
 
@@ -297,55 +335,45 @@ const YEAR = new Date().getFullYear();
                     </svg>
                   )}
 
-                  <dl class="flex flex-wrap gap-x-7 gap-y-3 border-y border-[var(--color-hair)] py-3">
-                    {p.metrics.map((m) => (
-                      <div>
-                        <dt class="label text-[0.62rem]">{m.label}</dt>
-                        <dd class="metric-value mt-0.5">{m.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <ul class="grid gap-2.5">
+                  <ul class="grid gap-2.5 border-t border-[var(--color-hair)] pt-3">
                     {p.bullets.map((b) => <li class="action text-[0.88rem]">{b}</li>)}
                   </ul>
 
                   <p class="label mt-auto pt-1 text-[0.62rem]">{p.tags.join(" · ")}</p>
-                </article>
-              ))
+                </Tag>
+                );
+              })
             }
           </div>
 
           <!-- The closer. Both halves of the résumé, one project. -->
-          <article class="tear mt-4">
+          <Fragment>
+          {(() => { const Tag = CLOSER.github ? "a" : "article"; return (
+          <Tag
+            class:list={["tear mt-4", CLOSER.github && "tear-link"]}
+            {...(CLOSER.github ? { href: CLOSER.github, target: "_blank", rel: "noopener" } : {})}
+          >
             <div class="flex items-baseline justify-between gap-4">
               <span class="label text-[var(--color-accent)]">{CLOSER.kicker}</span>
-              <span class="label">{CLOSER.period}</span>
+              <span class="label flex items-center gap-3">
+                {CLOSER.github && (
+                  <svg viewBox={ICONS.github.box} class="size-4 fill-current" aria-hidden="true">
+                    <path d={ICONS.github.d} />
+                  </svg>
+                )}
+                {CLOSER.period}
+              </span>
             </div>
             <h3 class="title text-[clamp(1.6rem,5vw,2.6rem)]">{CLOSER.name}</h3>
             <ul class="grid gap-2.5 md:grid-cols-3">
               {CLOSER.bullets.map((b) => <li class="action text-[0.88rem]">{b}</li>)}
             </ul>
             <p class="label pt-1 text-[0.62rem]">{CLOSER.tags.join(" · ")}</p>
-          </article>
+          </Tag>
+          ); })()}
+          </Fragment>
         </div>
       </section>
-
-      <!-- =================================================== results strip -->
-      <div class="strip act act-dark no-print py-2" aria-hidden="true">
-        <div class="strip-track">
-          {
-            [0, 1].map(() =>
-              CONTINUITY.map((c) => (
-                <span class="label px-6 text-[0.64rem]">
-                  <span class="text-[var(--color-ink)]">{c}</span>
-                  <span class="ml-2 text-[var(--color-accent)]">✔</span>
-                </span>
-              )),
-            )
-          }
-        </div>
-      </div>
 
       <!-- ======================================================= act iv -->
       <section id="act-iv" class="act act-dark px-4 py-16 md:px-10 md:py-24">
@@ -371,17 +399,27 @@ const YEAR = new Date().getFullYear();
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
               {
                 CERTIFICATIONS.map((c) => (
-                  <div class="flex flex-col items-center gap-3 border border-[var(--color-hair)] p-4 text-center">
-                    <div class="grid h-20 place-items-center">
-                      <Fallback
-                        src={c.img}
-                        alt={`${c.name} badge`}
-                        class="max-h-20 w-auto"
-                        fallbackClass="grid size-20 place-items-center border border-dashed border-[var(--color-rule)] font-script text-[0.6rem] tracking-[0.12em] text-[var(--color-muted)]"
-                        fallbackText={c.issuer.toUpperCase()}
+                  <div class="seal-card flex flex-col items-center gap-3 border border-[var(--color-hair)] p-5 text-center">
+                    {/* A pressed seal: rosette, ribbon tails, and the award mark. */}
+                    <svg viewBox="0 0 48 52" class="h-20 w-auto" role="img" aria-label={`${c.name} seal`}>
+                      <g fill="none" stroke="var(--color-accent)" stroke-width="1.2">
+                        <circle cx="24" cy="20" r="14" />
+                        <circle cx="24" cy="20" r="11" stroke-dasharray="1.6 2.4" />
+                      </g>
+                      <path
+                        d="M16 31.5 12.5 50l8-4.6 3.5 5 3.5-5 8 4.6L32 31.5"
+                        fill="none"
+                        stroke="var(--color-accent)"
+                        stroke-width="1.2"
+                        stroke-linejoin="round"
                       />
-                    </div>
-                    <p class="text-[0.8rem] leading-snug">{c.name}</p>
+                      <text
+                        x="24" y="20" text-anchor="middle" dominant-baseline="central"
+                        fill="var(--color-ink)" font-family="var(--font-script)"
+                        font-size="7" font-weight="700" letter-spacing="0.5"
+                      >{c.mark}</text>
+                    </svg>
+                    <p class="text-[0.82rem] leading-snug">{c.name}</p>
                     <p class="label text-[0.6rem]">{c.issuer}</p>
                   </div>
                 ))
@@ -414,42 +452,38 @@ const YEAR = new Date().getFullYear();
 
     <!-- ==================================================== end credits -->
     <footer id="end-credits" class="act act-dark lg:pl-56">
-      <div class="wrap px-4 py-16 text-center md:px-10 md:py-24">
+      <!-- The credits roll narrow. Everything else on the page runs wide. -->
+      <div class="wrap max-w-[52rem] px-4 py-16 text-center md:px-10 md:py-24">
         <p class="label">Contact</p>
-        <p class="slug mt-3 text-[var(--color-accent)]">{PROFILE.availability}</p>
 
-        <ul class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+        <ul class="mt-8 flex flex-wrap justify-center gap-4">
           {
             CONTACT.map((c) => (
               <li>
-                <p class="label text-[0.6rem]">{c.role}</p>
                 <a
                   href={c.href}
+                  aria-label={c.label}
+                  title={c.href.startsWith("mailto:") ? c.href.slice(7) : c.label}
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                  class="mt-1 inline-block text-[0.82rem] underline decoration-[var(--color-rule)]
-                         underline-offset-4 transition hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
+                  {...(c.href.startsWith("mailto:") ? { "data-copy": c.href.slice(7) } : {})}
+                  class="stagedoor"
                 >
-                  {c.label}
+                  <svg viewBox={ICONS[c.icon].box} class="size-6 fill-current" aria-hidden="true">
+                    <path d={ICONS[c.icon].d} />
+                  </svg>
                 </a>
               </li>
             ))
           }
         </ul>
 
-        <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <a class="cue cue-solid" href={PROFILE.resume} download>Download résumé <span aria-hidden="true">↓</span></a>
-        </div>
-
         <p class="script mt-20 text-right">
           <span class="sp-scene">Fade out.</span>
         </p>
 
-        <!-- Billing block. Same face as the act titles, at its narrowest. -->
-        <p class="billing mx-auto mt-20 max-w-[46rem] text-balance">
-          {PROFILE.name} · Quantitative research · Systematic trading · Fair-value modeling ·
-          Signal research · Production ML pipelines · Software engineering
-        </p>
-        <p class="label mt-8">© {YEAR} {PROFILE.name} · {PROFILE.location}</p>
+        <!-- The house lights come up. -->
+        <p class="curtain mt-16">Curtain</p>
+        <p class="label mt-8">© {YEAR} {PROFILE.name}</p>
       </div>
     </footer>
 
@@ -492,6 +526,23 @@ const YEAR = new Date().getFullYear();
         { threshold: [0, 0.15, 0.35, 0.6, 0.9], rootMargin: "-45% 0px -45% 0px" },
       );
       acts.forEach((a) => io.observe(a));
+
+      // mailto only opens something if the machine has a mail handler. Copy the
+      // address as well, so the click is never a dead end.
+      document.querySelectorAll("a[data-copy]").forEach((a) => {
+        // If the clipboard is blocked, show the address itself rather than
+        // leaving the click with nothing to say.
+        const flash = (msg) => {
+          a.dataset.flash = msg;
+          a.classList.add("copied");
+          setTimeout(() => a.classList.remove("copied"), 2400);
+        };
+        a.addEventListener("click", () => {
+          const copy = navigator.clipboard?.writeText(a.dataset.copy);
+          if (copy) copy.then(() => flash("Address copied"), () => flash(a.dataset.copy));
+          else flash(a.dataset.copy);
+        });
+      });
 
       // Swap missing images for their placeholder tile.
       const swap = (img) => {

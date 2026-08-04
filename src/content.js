@@ -2,8 +2,8 @@
    CONTENT — the only file you edit to update the site.
    Every section renders from these arrays.
 
-   Structure follows a shooting script: acts, scenes, and revision pages.
-   EXPERIENCE is ordered newest-first; the revision color of each role is
+   Structure follows a stage playbill: acts, scenes, and a cast of roles.
+   EXPERIENCE is ordered newest-first; the marker color of each role is
    derived from its position, so adding a job at the top just works.
    ========================================================================= */
 
@@ -12,24 +12,14 @@ export const PROFILE = {
   initials: "VW",
   photo: "/profile/profile.png",
   billing: "B.S. COMPUTATIONAL ENGINEERING · B.S. MATHEMATICS · UT AUSTIN — MAY 2027",
-  location: "Austin, TX",
   resume: "/resume/Vignesh_Winner_Resume.pdf",
-  availability: "AVAILABLE FROM MAY 2027",
 };
 
+/* `icon` picks the glyph drawn in index.astro. */
 export const CONTACT = [
-  { label: "vigneshwinner@utexas.edu", href: "mailto:vigneshwinner@utexas.edu", role: "EMAIL" },
-  { label: "469-333-1796", href: "tel:+14693331796", role: "PHONE" },
-  { label: "vigneshwinner", href: "https://linkedin.com/in/vigneshwinner", role: "LINKEDIN" },
-  { label: "vigneshwinner", href: "https://github.com/vigneshwinner", role: "GITHUB" },
-];
-
-/* Verified results, run along the foot of the dark acts. */
-export const CONTINUITY = [
-  "SHARPE 1.10", "SORTINO 1.30", "OLS FAIR VALUE ×5", "XGBOOST OOS 57.8%",
-  "CAGR 13.0%", "WALK-FORWARD 498 FOLDS", "ETF MEDIAN SHARPE +1.04",
-  "N-BEATS WTI 3M", "MONTE CARLO 10,000 PATHS", "VaR/CVaR −5/−20/−40",
-  "DOWNLINK +82%", "DRAG −12%", "GPA 3.88",
+  { icon: "mail", label: "Email", href: "mailto:vigneshwinner@utexas.edu" },
+  { icon: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/vigneshwinner" },
+  { icon: "github", label: "GitHub", href: "https://github.com/vigneshwinner" },
 ];
 
 export const EDUCATION = {
@@ -55,8 +45,8 @@ export const COURSEWORK = [
   "Computational Methods for Structural Analysis",
 ];
 
-/* Newest first. Revision color is assigned from the bottom up at render time:
-   the oldest role prints on production white, the newest on the latest stock. */
+/* Newest first. The marker beside each role is inked from the bottom up at
+   render time: the earliest role prints faintest, the current one strongest. */
 export const EXPERIENCE = [
   {
     slug: "INT. BP — SUPPLY, TRADING & SHIPPING",
@@ -136,18 +126,14 @@ export const EXPERIENCE = [
 ];
 
 /* Tearsheets. `curve: true` only where there is a real backtested equity
-   curve behind the numbers — the others get metrics without a chart. */
+   curve behind the work. `github` — paste a repo URL to make the card a link;
+   leave it empty and the card stays plain text. */
 export const PROJECTS = [
   {
     name: "Weather-Signal Commodity Forecasting",
     period: "Fall 2025",
     curve: true,
-    metrics: [
-      { label: "CAGR", value: "13.0%" },
-      { label: "OOS ACC.", value: "57.8%" },
-      { label: "CV FOLDS", value: "498" },
-      { label: "FEATURES", value: "100+" },
-    ],
+    github: "",
     tags: ["XGBoost", "Optuna", "Walk-Forward CV", "NASA POWER"],
     bullets: [
       "Engineered 100+ features from NASA POWER weather anomalies, EIA inventory deltas, and price data to forecast weekly commodity futures returns.",
@@ -159,12 +145,7 @@ export const PROJECTS = [
     name: "ML-Driven ETF Signal Research System",
     period: "Spring 2026",
     curve: true,
-    metrics: [
-      { label: "MED. SHARPE", value: "+1.04" },
-      { label: "UNIVERSE", value: "25 ETF" },
-      { label: "COMBOS", value: "250" },
-      { label: "SIZING", value: "½-KELLY" },
-    ],
+    github: "",
     tags: ["Alpha Research", "Purged CV", "Half-Kelly", "SHAP"],
     bullets: [
       "Engineered cross-sectional and temporal features across 25 ETFs, improving signal stability under walk-forward validation and purged CV evaluation.",
@@ -175,11 +156,7 @@ export const PROJECTS = [
   {
     name: "Tax Deductibility ML Classifier",
     period: "Summer 2025",
-    metrics: [
-      { label: "ACCURACY", value: "89%" },
-      { label: "MODEL", value: "LOGREG" },
-      { label: "FEATURES", value: "TF-IDF" },
-    ],
+    github: "",
     tags: ["Flask", "scikit-learn", "TF-IDF"],
     bullets: [
       "Built and deployed a Flask-based ML pipeline using pandas and scikit-learn to classify tax-deductible purchase transactions with 89% accuracy.",
@@ -189,11 +166,7 @@ export const PROJECTS = [
   {
     name: "Space Launch Analytics API",
     period: "Spring 2025",
-    metrics: [
-      { label: "LAUNCHES", value: "4,300+" },
-      { label: "CROSSOVER", value: "1995" },
-      { label: "ORCHESTRATION", value: "K8s" },
-    ],
+    github: "",
     tags: ["Kubernetes", "Redis", "REST", "Flask"],
     bullets: [
       "Built a containerized Flask API with Redis to analyze 4,300+ Kaggle-based space launches via REST endpoints for timelines, maps, and sector trends.",
@@ -209,6 +182,7 @@ export const CLOSER = {
   name: "Rehearse.AI",
   period: "Summer 2025",
   kicker: "THE PART THAT EXPLAINS THE REST",
+  github: "",
   tags: ["LLM", "Flask", "Redis", "Docker"],
   bullets: [
     "Developed an LLM-powered web app that analyzes uploaded scripts, infers character intent, and generates adaptive scene prompts for actor feedback.",
@@ -217,13 +191,12 @@ export const CLOSER = {
   ],
 };
 
-// Badge files live in images/certifications/ and are served from /certifications/.
-// A missing file falls back to a text tile automatically.
+// Each one prints a drawn seal; `mark` is the two or three letters inside it.
 export const CERTIFICATIONS = [
-  { name: "Dataiku Advanced Designer", issuer: "Dataiku", img: "/certifications/dataiku-advanced-designer.png" },
-  { name: "Dataiku Core Designer", issuer: "Dataiku", img: "/certifications/dataiku-core-designer.png" },
-  { name: "IBM Data Science", issuer: "IBM", img: "/certifications/ibm-data-science.png" },
-  { name: "Google Data Analytics", issuer: "Google", img: "/certifications/google-data-analytics.png" },
+  { name: "Dataiku Advanced Designer", issuer: "Dataiku", mark: "ADV" },
+  { name: "Dataiku Core Designer", issuer: "Dataiku", mark: "CORE" },
+  { name: "IBM Data Science", issuer: "IBM", mark: "IBM" },
+  { name: "Google Data Analytics", issuer: "Google", mark: "GA" },
 ];
 
 export const SKILLS = [
