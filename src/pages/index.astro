@@ -291,7 +291,7 @@ const YEAR = new Date().getFullYear();
           <p class="label page-no absolute right-0 top-0">4</p>
           <p class="label">Act III</p>
           <h2 class="title mt-2">The Projects</h2>
-          <p class="slug mt-6 text-[var(--color-accent)]">EXT. RESEARCH — NIGHTS AND WEEKENDS</p>
+          <p class="slug mt-6 text-[var(--color-accent)]">RESEARCH</p>
 
           <div class="mt-12 grid gap-4 md:grid-cols-2">
             {
@@ -381,7 +381,7 @@ const YEAR = new Date().getFullYear();
           <p class="label page-no absolute right-0 top-0">5</p>
           <p class="label">Act IV</p>
           <h2 class="title mt-2">The Craft</h2>
-          <p class="slug mt-6 text-[var(--color-accent)]">INT. AFTER HOURS — LATER</p>
+          <p class="slug mt-6 text-[var(--color-accent)]">AFTER HOURS</p>
 
           <div class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {
@@ -396,29 +396,21 @@ const YEAR = new Date().getFullYear();
 
           <div class="mt-16 border-t border-[var(--color-hair)] pt-6">
             <p class="label mb-6">Credentials</p>
-            <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
               {
                 CERTIFICATIONS.map((c) => (
                   <div class="seal-card flex flex-col items-center gap-3 border border-[var(--color-hair)] p-5 text-center">
-                    {/* A pressed seal: rosette, ribbon tails, and the award mark. */}
-                    <svg viewBox="0 0 48 52" class="h-20 w-auto" role="img" aria-label={`${c.name} seal`}>
-                      <g fill="none" stroke="var(--color-accent)" stroke-width="1.2">
-                        <circle cx="24" cy="20" r="14" />
-                        <circle cx="24" cy="20" r="11" stroke-dasharray="1.6 2.4" />
-                      </g>
-                      <path
-                        d="M16 31.5 12.5 50l8-4.6 3.5 5 3.5-5 8 4.6L32 31.5"
-                        fill="none"
-                        stroke="var(--color-accent)"
-                        stroke-width="1.2"
-                        stroke-linejoin="round"
+                    {/* The issuer's mark, pressed onto a light plate so the
+                        white-background logos read on the dark act. */}
+                    <div class="cert-plate">
+                      <Fallback
+                        src={c.img}
+                        alt={`${c.issuer} logo`}
+                        class="max-h-12 max-w-[3.4rem] object-contain"
+                        fallbackClass="font-script text-[0.66rem] font-bold tracking-[0.12em] text-[var(--color-ribbon)]"
+                        fallbackText={c.mark}
                       />
-                      <text
-                        x="24" y="20" text-anchor="middle" dominant-baseline="central"
-                        fill="var(--color-ink)" font-family="var(--font-script)"
-                        font-size="7" font-weight="700" letter-spacing="0.5"
-                      >{c.mark}</text>
-                    </svg>
+                    </div>
                     <p class="text-[0.82rem] leading-snug">{c.name}</p>
                     <p class="label text-[0.6rem]">{c.issuer}</p>
                   </div>

@@ -11,7 +11,7 @@ export const PROFILE = {
   name: "Vignesh Winner",
   initials: "VW",
   photo: "/profile/profile.png",
-  billing: "B.S. COMPUTATIONAL ENGINEERING · B.S. MATHEMATICS · UT AUSTIN — MAY 2027",
+  billing: "B.S. COMPUTATIONAL ENGINEERING · B.S. MATHEMATICS · UT AUSTIN",
   resume: "/resume/Vignesh_Winner_Resume.pdf",
 };
 
@@ -23,9 +23,9 @@ export const CONTACT = [
 ];
 
 export const EDUCATION = {
-  slug: "INT. THE UNIVERSITY OF TEXAS AT AUSTIN — 2023–2027",
+  slug: "THE UNIVERSITY OF TEXAS AT AUSTIN",
   school: "The University of Texas at Austin",
-  meta: "Austin, TX · Graduating May 2027",
+  meta: "Austin, TX",
   degrees: [
     "B.S. Computational Engineering (Honors)",
     "B.S. Mathematics — Statistics & Probability Pathway",
@@ -39,9 +39,11 @@ export const EDUCATION = {
 };
 
 export const COURSEWORK = [
-  "Software Engineering/Design", "Probability/Statistics", "Computational Programming",
-  "Engineering Computation", "Scientific Computation", "Linear Algebra/Matrix Theory",
-  "Scientific Engineering", "Real Analysis", "Computational Fluid Dynamics",
+  "Probability/Statistics", "Stochastic Processes", "Predictive Analytics",
+  "Game Theory", "Time Series/Regression", "Linear Algebra/Matrix Theory",
+  "Multivariable Calculus", "Real Analysis", "Macro/Microeconomics",
+  "Computational Programming", "Software Engineering/Design", "Engineering Computation",
+  "Scientific Computation", "Scientific Engineering", "Computational Fluid Dynamics",
   "Computational Methods for Structural Analysis",
 ];
 
@@ -49,21 +51,21 @@ export const COURSEWORK = [
    render time: the earliest role prints faintest, the current one strongest. */
 export const EXPERIENCE = [
   {
-    slug: "INT. BP — SUPPLY, TRADING & SHIPPING",
-    role: "Trading Analyst Intern",
+    slug: "BP — SUPPLY, TRADING & SHIPPING",
+    role: "Quantitative Analyst Intern",
     org: "bp — Supply, Trading & Shipping",
-    period: "May 2026 — Present",
-    current: true,
-    tags: ["Dataiku", "Power BI", "OLS", "Backtesting"],
+    period: "May 2026 — August 2026",
+    tags: ["Dataiku", "Power BI", "OLS", "Jenkins", "Backtesting"],
     bullets: [
-      "Created and deployed a Power BI dashboard displaying model decompositions and coefficients across Low Carbon products, used daily by the trading desk.",
-      "Developed 5 OLS fair value models across Biogas and Low Carbon markets — RINs, LCFS, and spread products — on the Fundamentals Modeling & Innovation team, engineering predictive features and building end-to-end Dataiku pipelines from data ingestion through production deployment.",
-      "Built and backtested systematic trading strategies on pricing signals over 10-year horizons; achieved a Sharpe of ~1.1 and Sortino of ~1.3.",
-      "Gained cross-desk exposure to crude oil and refined products through weekly analytics discussions, strategy reviews, trading simulations, and mock cases.",
+      "Developed 5 Python-based OLS and time-series fair value models across multiple low-carbon products, translating regulatory, supply-demand, compliance, and fuel-market fundamentals into pricing signals that supported $5M+ in trading decisions.",
+      "Built a Power BI dashboard used by 20+ traders and analysts, centralizing fair values, model decompositions, coefficients, and market drivers while saving 2–3 hours of analysis per week.",
+      "Backtested systematic trading strategies using model-derived pricing signals across 10+ years of historical data, achieving 27% annualized return and a 1.3 Sharpe ratio under out-of-sample and regime-based validation.",
+      "Engineered end-to-end Dataiku pipelines for data ingestion and feature engineering through model validation and production deployment via Jenkins.",
+      "Gained cross-commodity exposure to crude and refined products through strategy reviews, trading simulations, and real-world case exercises.",
     ],
   },
   {
-    slug: "INT. TEXAS MARKETRICS — QUANT RESEARCH",
+    slug: "TEXAS MARKETRICS",
     role: "Quantitative Finance Director",
     org: "Texas Marketrics",
     period: "August 2025 — Present",
@@ -75,19 +77,19 @@ export const EXPERIENCE = [
     ],
   },
   {
-    slug: "INT. GRADESOAR — ENGINEERING",
+    slug: "GRADESOAR",
     role: "Software Engineering Intern",
     org: "Gradesoar",
     period: "May 2025 — August 2025",
     tags: ["Next.js", "React", "MongoDB", "REST"],
     bullets: [
-      "Engineered a modular question bank and course creation system in Next.js and React, shipping 6 major production features for dynamic content generation.",
-      "Designed RESTful APIs with MongoDB for data storage across assignments, question metadata, and user inputs, reducing data retrieval latency by ~24%.",
-      "Built full-stack JAMstack architecture across backend routing, layout logic, and unit testing frameworks to ensure seamless platform flow.",
+      "Architected and shipped 6 full-stack production features in Next.js and React, including reusable question-bank and course-creation systems used by thousands of students and instructors.",
+      "Optimized RESTful APIs, MongoDB schemas, and data-access patterns across assignment and curriculum workflows, reducing retrieval latency by approximately 24%.",
+      "Strengthened platform reliability through backend routing, validation, and automated testing, increasing test coverage by 80% and reducing production defects by 15%.",
     ],
   },
   {
-    slug: "INT. TEXAS ENERGY TRADING — THE DESK",
+    slug: "TEXAS ENERGY TRADING",
     role: "Quantitative Trading Lead",
     org: "Texas Energy Trading",
     period: "January 2025 — Present",
@@ -96,15 +98,14 @@ export const EXPERIENCE = [
     bullets: [
       "Built an N-BEATS forecasting model using NeuralForecast, pandas, and EIA API pipelines to predict WTI crude oil futures 3 months ahead.",
       "Designed a multi-leg arbitrage strategy for a case competition using WTI/WTS spreads, contango futures, and pipeline congestion to optimize margins.",
-      "Coordinated case competitions, trading firm networking events, and guest speaker series while developing derivatives pricing and ML curriculum.",
+      "Led analyst training, case competitions, and trading-firm events while developing curriculum in derivatives pricing, energy fundamentals, and machine-learning applications to trading.",
     ],
   },
   {
-    slug: "EXT. TEXAS SPACECRAFT LABORATORIES — MISSION ANALYSIS",
+    slug: "TEXAS SPACECRAFT LABORATORIES",
     role: "Flight Dynamics Lead",
     org: "Texas Spacecraft Laboratories",
-    period: "January 2024 — Present",
-    current: true,
+    period: "August 2024 — May 2026",
     tags: ["ANSYS STK", "Python", "GNSS", "ADCS"],
     bullets: [
       "Led CubeSat mission analysis in ANSYS STK and Python across imaging, communications, sensor placement, and constraints within orbital configurations.",
@@ -113,7 +114,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    slug: "EXT. LONGHORN RACING SOLAR — THE PADDOCK",
+    slug: "LONGHORN RACING SOLAR",
     role: "Aerodynamics Engineer — Wheel Cover Lead",
     org: "Formula SAE · Longhorn Racing Solar",
     period: "August 2023 — May 2025",
@@ -192,18 +193,21 @@ export const CLOSER = {
 };
 
 // Each one prints a drawn seal; `mark` is the two or three letters inside it.
+// Logos live in images/certificates/ and are served from /certificates/.
+// `mark` is the text tile shown if a logo file ever goes missing.
 export const CERTIFICATIONS = [
-  { name: "Dataiku Advanced Designer", issuer: "Dataiku", mark: "ADV" },
-  { name: "Dataiku Core Designer", issuer: "Dataiku", mark: "CORE" },
-  { name: "IBM Data Science", issuer: "IBM", mark: "IBM" },
-  { name: "Google Data Analytics", issuer: "Google", mark: "GA" },
+  { name: "Columbia Financial Engineering & Risk Management", issuer: "Columbia", mark: "CFE" },
+  { name: "Dataiku Advanced Designer", issuer: "Dataiku", mark: "ADV", img: "/certificates/dataiku_logo.jpg" },
+  { name: "Dataiku Core Designer", issuer: "Dataiku", mark: "CORE", img: "/certificates/dataiku_logo.jpg" },
+  { name: "IBM Data Science", issuer: "IBM", mark: "IBM", img: "/certificates/ibm_logo.png" },
+  { name: "Google Data Analytics", issuer: "Google", mark: "GA", img: "/certificates/google_logo.jpg" },
 ];
 
 export const SKILLS = [
   { group: "Languages", items: ["Python", "C/C++", "Java", "JavaScript", "MATLAB", "SQL", "R", "Ruby", "HTML/CSS"] },
   { group: "Web & Backend", items: ["React", "Next.js", "Node.js", "Flask", "MongoDB", "Redis", "REST APIs"] },
   { group: "Infrastructure", items: ["Docker", "Docker Compose", "Kubernetes", "Jenkins", "Linux", "Git", "TACC"] },
-  { group: "Quant & Data", items: ["Dataiku", "Bloomberg", "Kpler", "Enverus"] },
+  { group: "Quant & Data", items: ["Dataiku", "Bloomberg", "Kpler", "Enverus", "Power BI"] },
   { group: "Simulation & CAD", items: ["ANSYS", "OpenFOAM", "Abaqus", "SOLIDWORKS", "Simulink", "Ansys STK"] },
 ];
 
@@ -215,8 +219,9 @@ export const AWARDS = [
 ];
 
 export const INTERESTS = [
-  "Theatre/Acting", "Speedcubing", "Ultimate Frisbee", "Derivatives Trading",
-  "Poker", "Charlotte/Kansas City Sports", "Theta Tau", "Delta Epsilon Psi",
+  "Theatre/Acting", "Speedcubing", "Ultimate Frisbee", "Biking to Alaska",
+  "Derivatives Trading", "Poker", "Codenames", "Charlotte/Kansas City Sports",
+  "Theta Tau", "Delta Epsilon Psi",
 ];
 
 /* The scene list. `act` is the roman numeral shown in the rail. */

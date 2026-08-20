@@ -220,6 +220,21 @@
   .seal-card { transition: border-color 0.25s ease; }
   .seal-card:hover { border-color: var(--color-accent); }
 
+  /* Issuer logos are dark marks on white, so they get their own light plate
+     rather than floating as white boxes on the dark act. */
+  .cert-plate {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    padding: 0.85rem;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--color-rule);
+    transition: box-shadow 0.25s ease;
+  }
+  .seal-card:hover .cert-plate { box-shadow: 0 0 0 1px var(--color-accent); }
+
   /* --------------------------------------------------------- transitions */
 
   /* FADE TO: — the top edge of the dark block, gradient into the night. */
